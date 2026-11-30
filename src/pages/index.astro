@@ -1,0 +1,456 @@
+---
+import { getEmDashCollection, getEmDashEntry } from "emdash";
+import { Image } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import PostCard from "../components/PostCard.astro";
+import { formatDate } from "../utils/locale";
+import { getStoryDate } from "../utils/story-date";
+
+const recent = { published_at: "desc" } as const;
+const [homeResult, rotationResult, reviewsResult, dispatchResult, artistsResult] = await Promise.all([
+	getEmDashEntry("homepage", "home", { references: { featured_story: { limit: 1 } } }),
+	getEmDashCollection("rotation", { orderBy: { position: "asc" }, limit: 5 }),
+	getEmDashCollection("posts", { where: { category: "reviews" }, orderBy: recent, limit: 5 }),
+	getEmDashCollection("posts", {
+		where: { category: ["gigs", "deep-dives", "playlists", "notes"] },
+		orderBy: recent,
+		limit: 3,
+	}),
+	getEmDashCollection("artists", { orderBy: { title: "asc" }, limit: 5 }),
+]);
+
+const rotations = await Promise.all(rotationResult.entries.map(({ id }) =>
+	getEmDashEntry("rotation", id, { references: { story: { limit: 1 } } }),
+));
+
+if (Astro.cache?.enabled) {
+	for (const result of [homeResult, rotationResult, reviewsResult, dispatchResult, artistsResult, ...rotations]) {
+		Astro.cache.set(result.cacheHint);
+	}
+}
+
+const home = homeResult.entry;
+const description = home?.data.description ?? "Music beyond the mainstream.";
+const featured = home?.references?.featured_story?.entries[0] ?? reviewsResult.entries[0];
+const shortTitle = featured?.data.display_title;
+const featureDate = featured && getStoryDate(featured.data);
+const featureImage = home?.data.hero_image ?? featured?.data.featured_image;
+const featureImageEdit = home?.data.hero_image ? home.edit.hero_image : featured?.edit.featured_image;
+const featureRating = featured?.data.rating;
+const reviews = reviewsResult.entries.filter((entry) => entry.id !== featured?.id).slice(0, 4);
+const rotationStoryIds = new Set(rotations.map(({ entry }) => entry?.references?.story?.entries[0]?.id));
+const dispatches = dispatchResult.entries.filter((entry) => !rotationStoryIds.has(entry.id));
+const picks = rotations.flatMap(({ entry }) => {
+	if (!entry) return [];
+	const story = entry.references?.story?.entries[0];
+	if (story && story.id === featured?.id) return [];
+	return [{
+		entry,
+		href: entry.data.listen_url || (story && `/posts/${story.id}`),
+		art: entry.data.featured_image ?? story?.data.featured_image,
+		artEdit: entry.data.featured_image ? entry.edit.featured_image : story?.edit.featured_image ?? entry.edit.featured_image,
+	}];
+});
+---
+
+<Base
+	title="Music beyond the mainstream"
+	description={description}
+	image={featureImage?.src ? new URL(featureImage.src, Astro.url).href : undefined}
+	content={home ? { collection: "homepage", id: home.data.id, slug: home.id } : undefined}
+>
+	<div class="frame home">
+		<header class="edition" {...home?.edit}>
+			<h1>
+				<span {...home?.edit.headline}>{home?.data.headline ?? "Listen"}</span>{" "}
+				<em {...home?.edit.accent}>{home?.data.accent ?? "differently."}</em>
+			</h1>
+			<p {...home?.edit.description}>{description}</p>
+		</header>
+
+		{(featured || picks.length > 0) && (
+			<div class:list={["editorial", !featured && "editorial--picks", picks.length === 0 && "editorial--single"]}>
+				{featured && (
+					<article class:list={["featured", !featureImage && "featured--text"]} {...featured.edit}>
+						{featureImage && (
+							<div class="featured__art" {...featureImageEdit}>
+								<Image image={featureImage} priority sizes="(min-width: 1080px) 370px, (min-width: 700px) 43vw, 92vw" />
+							</div>
+						)}
+						<div class="featured__copy">
+							<p class="featured__label">
+								<span aria-hidden="true"></span>
+								<span {...home?.edit.feature_label}>{home?.data.feature_label || "Featured review"}</span>
+							</p>
+							<h2 {...(shortTitle ? featured.edit.display_title : featured.edit.title)}>
+								<a href={`/posts/${featured.id}`}>{shortTitle || featured.data.title}</a>
+							</h2>
+							{(typeof featureRating === "number" || featureDate) && (
+								<div class="featured__meta">
+									{typeof featureRating === "number" && <span class="featured__rating" {...featured.edit.rating}>{featureRating}<small>/10</small></span>}
+									{featureDate && <time datetime={featureDate.toISOString()}>{formatDate(featureDate, "long")}</time>}
+								</div>
+							)}
+							{featured.data.excerpt && <p class="featured__excerpt" {...featured.edit.excerpt}>{featured.data.excerpt}</p>}
+							<a class="featured__action" href={`/posts/${featured.id}`}>Read the review</a>
+						</div>
+					</article>
+				)}
+
+				{picks.length > 0 && (
+					<section class="rotation" aria-labelledby="rotation-title">
+						<h2 id="rotation-title" {...home?.edit.rotation_label}>{home?.data.rotation_label || "On Rotation"}</h2>
+						<div class="rotation__picks">
+							{picks.map(({ entry, href, art, artEdit }) => (
+								<article class="rotation__pick" {...entry.edit}>
+									<div class="rotation__art" {...artEdit}>
+										{art && <Image image={art} alt="" sizes="100px" />}
+									</div>
+									<div class="rotation__copy">
+										<p class="rotation__label" {...entry.edit.label}>{entry.data.label}</p>
+										<h3 {...entry.edit.title}>
+											{href ? <a href={href}>{entry.data.title}</a> : entry.data.title}
+										</h3>
+										{entry.data.subtitle && <p class="rotation__subtitle" {...entry.edit.subtitle}>{entry.data.subtitle}</p>}
+									</div>
+								</article>
+							))}
+						</div>
+					</section>
+				)}
+			</div>
+		)}
+
+		{reviews.length > 0 && (
+			<section class="home-section" aria-labelledby="latest-reviews">
+				<div class="home-section__head">
+					<h2 id="latest-reviews" {...home?.edit.reviews_label}>{home?.data.reviews_label || "Latest Reviews"}</h2>
+					<a href="/reviews">All reviews</a>
+				</div>
+				<div class="reviews-grid">
+					{reviews.map((post) => <PostCard post={post} variant="record" headingLevel={3} />)}
+				</div>
+			</section>
+		)}
+
+		{dispatches.length > 0 && (
+			<section class="home-section" aria-labelledby="from-the-field">
+				<div class="home-section__head">
+					<h2 id="from-the-field">From the Field</h2>
+					<a href="/archive">Browse the archive</a>
+				</div>
+				<div class="field-grid">
+					{dispatches.map((post) => <PostCard post={post} variant="card" headingLevel={3} />)}
+				</div>
+			</section>
+		)}
+
+		{artistsResult.entries.length > 0 && (
+			<section class="home-section" aria-labelledby="artists-heading">
+				<div class="home-section__head">
+					<h2 id="artists-heading">Artists</h2>
+					<a href="/artists">Artist index</a>
+				</div>
+				<div class="artist-grid">
+					{artistsResult.entries.map((artist) => (
+						<article class="artist-tile" {...artist.edit}>
+							{artist.data.featured_image && (
+								<div class="artist-tile__image" {...artist.edit.featured_image}>
+									<Image image={artist.data.featured_image} alt="" sizes="(min-width: 700px) 235px, 40vw" />
+								</div>
+							)}
+							<h3 {...artist.edit.title}><a href={`/artists/${artist.id}`}>{artist.data.title}</a></h3>
+						</article>
+					))}
+				</div>
+			</section>
+		)}
+	</div>
+</Base>
+
+<style>
+	.home {
+		padding-block: clamp(1.6rem, 4.3vw, 4rem) clamp(4rem, 8vw, 7rem);
+	}
+
+	.edition {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: .45rem 2rem;
+		margin-block-end: clamp(1.2rem, 2.9vw, 2.45rem);
+	}
+
+	.edition h1 {
+		font-size: clamp(3.45rem, 7vw, 6.35rem);
+		font-weight: 700;
+		letter-spacing: -.065em;
+		line-height: .88;
+	}
+
+	.edition h1 em {
+		color: var(--color-brand);
+		font-weight: 650;
+	}
+
+	.edition p {
+		font-size: clamp(1rem, 1.45vw, 1.175rem);
+		color: var(--color-text-secondary);
+	}
+
+	.editorial {
+		display: grid;
+		grid-template-columns: minmax(0, 2.65fr) minmax(15rem, 1fr);
+		gap: clamp(1.5rem, 3.4vw, 3.1rem);
+		align-items: start;
+	}
+
+	.editorial--single,
+	.editorial--picks {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.featured {
+		display: grid;
+		grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+		min-height: 22rem;
+		overflow: clip;
+		border-radius: var(--radius-lg);
+		background: #201d1b;
+		color: var(--masthead-text);
+	}
+
+	.featured--text { grid-template-columns: minmax(0, 1fr); }
+
+	.featured__art {
+		position: relative;
+		min-width: 0;
+		min-height: 100%;
+		aspect-ratio: 1;
+		background: #302924;
+	}
+
+	.featured__art :global(img),
+	.rotation__art :global(img) {
+		display: block;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.featured__art :global(img) {
+		position: absolute;
+		inset: 0;
+		object-fit: contain;
+	}
+
+	.featured__copy {
+		align-self: center;
+		padding: clamp(1.5rem, 3.55vw, 3rem);
+	}
+
+	.featured__label, .rotation__label {
+		font: 550 .75rem/1.4 var(--font-mono);
+		letter-spacing: .085em;
+		text-transform: uppercase;
+	}
+
+	.featured__label {
+		display: flex;
+		align-items: center;
+		gap: .625rem;
+		color: #f29c9e;
+	}
+
+	.featured__label > span:first-child {
+		width: 1.1rem;
+		height: 2px;
+		background: var(--masthead-accent);
+	}
+
+	.featured h2 {
+		margin-block: .7rem .85rem;
+		font-size: clamp(2.35rem, 3.72vw, 4.05rem);
+		letter-spacing: -.055em;
+		line-height: .94;
+		text-wrap: balance;
+		color: inherit;
+	}
+
+	.featured h2 a, .rotation h3 a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.featured h2 a:hover, .rotation h3 a:hover {
+		text-decoration: underline;
+		text-underline-offset: .12em;
+	}
+
+	.featured__meta {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: .6rem;
+		color: #e5dcd2;
+		font-size: .83rem;
+	}
+
+	.featured__rating {
+		padding: .35rem .45rem;
+		border: 1px solid #9e5457;
+		border-radius: 3px;
+		color: #fda4a7;
+		font: 650 .92rem/1 var(--font-mono);
+	}
+
+	.featured__rating small { font-size: .7em; }
+
+	.featured__excerpt {
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		margin-block-start: .85rem;
+		color: #e5dcd2;
+	}
+
+	.featured__excerpt[data-emdash-editing] { display: block; }
+
+	.featured__action {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		margin-block-start: 1.15rem;
+		padding: .5rem .9rem;
+		border: 1px solid #f6eadd;
+		border-radius: 3px;
+		background: #f6eadd;
+		color: #231d19;
+		font-size: .875rem;
+		font-weight: 650;
+		text-decoration: none;
+	}
+
+	.featured__action:hover {
+		background: transparent;
+		color: #f6eadd;
+	}
+
+	.rotation h2, .home-section h2 {
+		font-size: clamp(2.25rem, 1.8rem + 1.8vw, 3.35rem);
+		letter-spacing: -.055em;
+		line-height: .94;
+	}
+
+	.rotation h2 {
+		padding-block-end: .7rem;
+		border-block-end: 2px solid var(--color-brand);
+	}
+
+	.rotation__pick {
+		display: grid;
+		grid-template-columns: clamp(4rem, 7vw, 6.15rem) minmax(0, 1fr);
+		align-items: center;
+		gap: .8rem;
+		padding-block: 1rem;
+		border-block-end: 1px solid var(--color-border);
+	}
+
+	.rotation__art {
+		aspect-ratio: 1;
+		overflow: hidden;
+		border-radius: 3px;
+		background: var(--color-fill);
+	}
+
+	.rotation__label { color: var(--color-brand); }
+
+	.rotation h3 {
+		margin-block: .18rem .22rem;
+		font-size: clamp(1.35rem, 1.75vw, 1.9rem);
+		line-height: 1;
+		letter-spacing: -.025em;
+	}
+
+	.rotation__subtitle {
+		color: var(--color-muted);
+		font-size: .82rem;
+		line-height: 1.4;
+	}
+
+	.home-section {
+		margin-block-start: clamp(2.35rem, 4.5vw, 4rem);
+	}
+
+	.home-section__head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: .5rem 1rem;
+		margin-block-end: 1.2rem;
+		padding-block-end: .7rem;
+		border-block-end: 1px solid var(--color-border-strong);
+	}
+
+	.home-section__head a {
+		flex-shrink: 0;
+		font-size: .875rem;
+		font-weight: 650;
+		text-decoration-color: currentColor;
+	}
+
+	.reviews-grid, .field-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+		gap: clamp(1rem, 2vw, 1.75rem);
+	}
+
+	.field-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+
+	.artist-grid {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: clamp(.75rem, 1.7vw, 1.4rem);
+	}
+
+	.artist-tile__image {
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		border-radius: var(--radius-lg);
+		background: var(--color-fill);
+	}
+
+	.artist-tile__image :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.artist-tile h3 {
+		margin-block-start: .5rem;
+		font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+		line-height: 1;
+	}
+
+	.artist-tile a { color: inherit; text-decoration: none; }
+	.artist-tile a:hover { text-decoration: underline; }
+
+	@media (max-width: 950px) {
+		.editorial { grid-template-columns: 1fr; }
+		.rotation__picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; }
+	}
+
+	@media (max-width: 590px) {
+		.edition { display: block; }
+		.edition h1 { font-size: clamp(2.75rem, 12.75vw, 4.3rem); }
+		.edition p { margin-block-start: .55rem; }
+		.featured { grid-template-columns: 1fr; }
+		.featured__art { min-height: auto; }
+		.rotation__picks { grid-template-columns: 1fr; }
+		.reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.artist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+</style>

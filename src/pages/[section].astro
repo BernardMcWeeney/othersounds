@@ -1,0 +1,9 @@
+---
+import CategoryArchive from "../components/CategoryArchive.astro";
+
+const { section } = Astro.params;
+const sections = ["reviews", "gigs", "deep-dives", "playlists", "notes"];
+if (!section || !sections.includes(section)) return Astro.rewrite("/404");
+---
+
+<CategoryArchive slug={section} basePath={`/${section}`} />
