@@ -1,3 +1,4 @@
+import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
@@ -18,6 +19,7 @@ export default defineConfig({
 		"/reviews/People-Watching-sam-fender": "/posts/people-watching-sam-fender",
 		"/reviews/the-cure-disintegration": "/posts/the-cure-disintegration",
 	},
+	cache: { provider: cacheCloudflare() },
 	adapter: cloudflare(),
 	image: {
 		layout: "constrained",
@@ -37,6 +39,7 @@ export default defineConfig({
 	integrations: [
 		react(),
 		emdash({
+			toolbar: "client",
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
 			plugins: [

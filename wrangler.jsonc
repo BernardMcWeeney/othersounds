@@ -3,6 +3,7 @@
 	"name": "othersounds",
 	"account_id": "990cd3c99eee0081b454bbcc43d23a9d",
 	"main": "./src/worker.ts",
+	"placement": { "mode": "targeted", "region": "aws:eu-west-2" },
 	"compatibility_date": "2026-11-27",
 	"compatibility_flags": ["nodejs_compat"],
 	"upload_source_maps": true,
