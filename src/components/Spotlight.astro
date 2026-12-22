@@ -1,0 +1,231 @@
+---
+import { Image } from "emdash/ui";
+import { type Article, published } from "../lib/articles";
+import Bookmark from "./Bookmark.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  post: Article;
+  playlistId?: string;
+}
+
+const { post, playlistId } = Astro.props;
+const { title, short_title, excerpt, featured_image, cover_art, publishedAt, terms } = post.data;
+const category = terms?.category?.[0];
+const url = "/posts/" + post.id;
+const photo = featured_image || cover_art;
+const kind = playlistId ? "playlist" : "archive";
+---
+
+<section class:list={["frame spotlight", kind]} id={kind} aria-labelledby={kind + "-title"}>
+  <div class="copy">
+    <h2 class="section-title print" id={kind + "-title"}>
+      {playlistId ? "Playlist pick" : "From the archive"}
+    </h2>
+    {!playlistId && (
+      <div class="small-label flex items-center gap-3 text-muted mb-3">
+        {category && <a class="text-link" href={"/category/" + category.slug}>{category.label}</a>}
+        {category && publishedAt && <span class="text-accent" aria-hidden="true">/</span>}
+        {publishedAt && <time datetime={publishedAt.toISOString()}>{published(publishedAt)}</time>}
+      </div>
+    )}
+    <h3>
+      <a class="text-link" href={url}>{playlistId ? short_title || title : title}</a>
+    </h3>
+    {excerpt && <p class="mt-4 leading-relaxed text-white/75 text-pretty">{excerpt}</p>}
+    <div class="actions-row">
+      {playlistId ? (
+        <>
+          <button type="button" class="action" data-load-player aria-expanded="false" aria-controls="player" hidden>
+            <Icon name="play" size={16} /> <span>Load player</span>
+          </button>
+          <a
+            href={"https://open.spotify.com/playlist/" + playlistId}
+            class="small-label text-link flex gap-2 items-center min-h-11"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open in Spotify <Icon name="open" size={18} />
+          </a>
+        </>
+      ) : (
+        <>
+          <a class="action" href={url}>
+            {category?.slug === "reviews" ? "Read review" : "Read article"} <Icon name="right" />
+          </a>
+          <Bookmark post={post} />
+        </>
+      )}
+    </div>
+  </div>
+  <div class="art">
+    <a class="art-link" href={url} tabindex="-1" aria-hidden="true">
+      {photo ? <Image image={photo} sizes="(max-width:740px) 90vw, 42vw" /> :
+        <img src="/sections/reviews.webp" alt="" width="940" height="671" loading="lazy" />}
+      {featured_image && cover_art && !playlistId && (
+        <span class="sleeve"><Image image={cover_art} sizes="(max-width:740px) 32vw, 15vw" /></span>
+      )}
+    </a>
+    {playlistId && (
+      <>
+        <span class="loading" role="status" hidden>Loading Spotify…</span>
+        <iframe
+          title={`${short_title || title} on Spotify`}
+          id="player"
+          data-src={`https://open.spotify.com/embed/playlist/${playlistId}`}
+          allow="encrypted-media; fullscreen; picture-in-picture"
+          referrerpolicy="no-referrer"
+          hidden
+        ></iframe>
+      </>
+    )}
+  </div>
+</section>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-load-player]");
+  const player = document.querySelector<HTMLIFrameElement>("#player");
+  if (toggle && player) {
+    const loading = document.querySelector<HTMLElement>(".playlist .loading")!;
+    const label = toggle.querySelector("span")!;
+    toggle.hidden = false;
+    player.addEventListener("load", () => { loading.hidden = true; });
+    toggle.addEventListener("click", () => {
+      const open = player.hidden;
+      loading.hidden = !open;
+      if (open) player.src = player.dataset.src!;
+      else player.removeAttribute("src");
+      player.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      label.textContent = open ? "Close player" : "Load player";
+    });
+  }
+</script>
+
+<style>
+  .spotlight {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 7rem);
+    padding-block: clamp(3rem, 5vw, 5.5rem);
+  }
+  .spotlight + .spotlight {
+    border-top: 1px solid #ffffff24;
+  }
+  .section-title {
+    margin-bottom: clamp(1.5rem, 2.45vw, 2.6rem);
+  }
+  h3 {
+    font-size: clamp(1.6rem, 2.5vw, 2.65rem);
+    font-weight: 760;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.8rem;
+    align-items: center;
+  }
+  .actions-row :global(.bookmark) {
+    border: 1px solid #ffffff57;
+    border-radius: 3px;
+    width: 48px;
+    height: 48px;
+  }
+  .art {
+    position: relative;
+  }
+  .art-link {
+    display: block;
+    aspect-ratio: 1.6;
+  }
+  .art-link :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 34%;
+    border-radius: 3px;
+  }
+  .archive .art {
+    grid-area: 1 / 1;
+    margin: 0 6% 4% 0;
+  }
+  .archive .art-link > :global(img) {
+    filter: grayscale(1);
+  }
+  .sleeve {
+    position: absolute;
+    bottom: -7%;
+    right: -5%;
+    width: 35%;
+    aspect-ratio: 1;
+    transform: rotate(5deg);
+    box-shadow: -2px 6px 24px #000b;
+  }
+  .playlist .actions-row {
+    gap: 0.65rem 1.5rem;
+  }
+  .playlist .art {
+    max-width: 440px;
+    width: 100%;
+    justify-self: center;
+  }
+  .playlist .art-link {
+    aspect-ratio: auto;
+  }
+  .playlist .art-link :global(img) {
+    height: auto;
+    max-height: 440px;
+    object-fit: contain;
+  }
+  .loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 1;
+    background: #222;
+    pointer-events: none;
+  }
+  button[aria-expanded="true"] :global(svg) {
+    display: none;
+  }
+  .playlist iframe {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    min-height: 352px;
+    border-radius: 12px;
+    background: #222;
+  }
+  .art:has(iframe:not([hidden])) {
+    min-height: 352px;
+  }
+  .art:has(iframe:not([hidden])) .art-link {
+    visibility: hidden;
+  }
+  [hidden] {
+    display: none;
+  }
+  @media (max-width: 740px) {
+    .spotlight {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      padding-block: 2.6rem;
+    }
+    .section-title {
+      margin-bottom: 1.3rem;
+    }
+    .actions-row {
+      margin-top: 1.2rem;
+    }
+    .archive .art {
+      grid-area: auto;
+    }
+  }
+</style>

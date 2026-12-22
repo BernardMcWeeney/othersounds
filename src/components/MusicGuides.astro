@@ -1,0 +1,278 @@
+---
+import type { guideLinks } from "../lib/homepage";
+import Icon from "./Icon.astro";
+
+interface Props {
+  kind: "rotation" | "gigs";
+  links: ReturnType<typeof guideLinks>;
+}
+
+const { kind, links } = Astro.props;
+const rotation = kind === "rotation";
+const apple = rotation && links.every(({ url }) => new URL(url).hostname === "music.apple.com");
+---
+
+<section class:list={["guide", kind]} aria-labelledby={kind + "-title"} id={kind}>
+  {!rotation && <img class="crowd" src="/sections/live.webp" alt="" width="940" height="627" loading="lazy" />}
+  <div class="frame inner">
+    <div class="intro">
+      <h2 class="section-title print" id={kind + "-title"}>{rotation ? "On rotation" : "Gig guide"}</h2>
+      {rotation ? (
+        <>
+          <p>Tracks by Irish artists{apple ? " on Apple Music" : ""}.</p>
+          <div class="vinyl" aria-hidden="true">
+            <div class="label">
+              <img src="/othersounds.svg" alt="" width="110" height="21" loading="lazy" />
+              <span>Side A</span>
+            </div>
+          </div>
+        </>
+      ) : (
+        <p>Find upcoming shows across Ireland. Each venue has its own calendar and ticket links.</p>
+      )}
+    </div>
+    <ul class="links">
+      {links.map(({ name, detail, url }, i) => (
+        <li>
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            {rotation && <span class="number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>}
+            <strong>{name}</strong>
+            <span class="detail">{detail}</span>
+            <span class="arrow"><Icon name="open" size={21} /></span>
+            <span class="sr-only">Opens in a new tab</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .guide {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 7rem);
+    padding-block: clamp(3rem, 4.7vw, 5rem);
+  }
+  .intro {
+    position: relative;
+  }
+  .section-title {
+    font-size: clamp(2rem, 3.8vw, 4.1rem);
+  }
+  p {
+    margin-top: 0.9rem;
+    font-size: clamp(1rem, 1.16vw, 1.15rem);
+    line-height: 1.6;
+    max-width: 22em;
+    text-wrap: pretty;
+  }
+  a {
+    display: grid;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid;
+    overflow-wrap: anywhere;
+  }
+  strong {
+    font-size: clamp(1rem, 1.38vw, 1.5rem);
+    letter-spacing: -0.035em;
+    line-height: 1.22;
+  }
+  .arrow {
+    display: inline-flex;
+    transition: transform 0.2s;
+  }
+  a:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+  .rotation {
+    color: #141414;
+    background: #eae8df;
+  }
+  .rotation::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/grain.svg");
+    opacity: 0.3;
+    z-index: -1;
+  }
+  .rotation p {
+    color: #494843;
+  }
+  .rotation a {
+    padding-block: 1.15rem;
+    border-color: #11111140;
+    grid-template-columns: 2rem minmax(0, 0.77fr) minmax(0, 1fr) auto;
+  }
+  .rotation li:last-child a {
+    border-bottom: 1px solid #11111140;
+  }
+  .rotation .number {
+    color: #b40b23;
+    font: 400 1.3rem/1 var(--font-display);
+  }
+  .rotation .detail {
+    color: #42413e;
+    font-weight: 500;
+  }
+  .rotation a:is(:hover, :focus-visible) {
+    color: #b40b23;
+    outline-color: #b40b23;
+  }
+  .vinyl {
+    width: 86%;
+    max-width: 27rem;
+    aspect-ratio: 1;
+    margin: 2.25rem auto 0;
+    position: absolute;
+    left: 3%;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    transform: rotate(-14deg);
+    background:
+      radial-gradient(transparent 65%, #070707 65.5%, #353535 67%, #080808 68%),
+      repeating-radial-gradient(#0005 0 1px, transparent 1px 3px),
+      conic-gradient(#101010, #525252 12%, #0c0c0c 21% 38%, #363636 45%, #111 51%, #060606 61%, #484848 77%, #111 89%, #101010);
+    box-shadow: 0.3rem 0.5rem 1.4rem #0005;
+  }
+  .label {
+    position: relative;
+    width: 34%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 6%;
+    color: white;
+    background: #ce0a29;
+    box-shadow: 0 0 0 5px #0e0e0e, 0 0 0 6px #ffffff35;
+  }
+  .label::after {
+    content: "";
+    position: absolute;
+    top: 47%;
+    width: 6%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #131313;
+  }
+  .label img {
+    width: 72%;
+  }
+  .label span {
+    font: 700 0.6rem/1 var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  .gigs {
+    background: #100e0e;
+    border-block: 1px solid #ffffff20;
+  }
+  .crowd {
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 0;
+    width: 57%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.95) brightness(0.65);
+    mask-image: linear-gradient(90deg, black, transparent 100%);
+  }
+  .gigs .intro {
+    align-self: center;
+    text-shadow: 0 1px 10px #000b;
+  }
+  .gigs .links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(1.5rem, 3vw, 3.4rem);
+  }
+  .gigs a {
+    border-color: #ffffff47;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.18rem 0.8rem;
+    padding-block: 1.18rem;
+  }
+  .gigs .arrow {
+    grid-area: 1 / 2 / 3;
+    color: #ff4058;
+  }
+  .gigs .detail {
+    font-size: 0.9rem;
+    color: #d3d2d3;
+  }
+  .gigs a:hover {
+    color: #ff536a;
+  }
+  @media (max-width: 960px) {
+    .rotation a {
+      grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+      gap: 0.2rem 1rem;
+      padding-block: 0.85rem;
+    }
+    .number, .rotation .arrow {
+      grid-row: span 2;
+    }
+    .rotation .detail {
+      grid-area: 2 / 2;
+      font-size: 0.92rem;
+    }
+    .vinyl {
+      width: 97%;
+      left: 0;
+    }
+  }
+  @media (max-width: 740px) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.6rem;
+      padding-block: 2.4rem;
+    }
+    .rotation .intro {
+      padding-right: 28%;
+      min-height: 27vw;
+    }
+    .vinyl {
+      width: 36%;
+      left: auto;
+      top: 50%;
+      right: -9.5%;
+      margin: 0;
+      transform: translateY(-50%) rotate(-12deg);
+    }
+    .label span {
+      display: none;
+    }
+    .gigs p {
+      max-width: 30rem;
+    }
+    .crowd {
+      width: 100%;
+      height: 85%;
+      mask-image: linear-gradient(black, transparent);
+    }
+    .gigs .links {
+      column-gap: 1.5rem;
+    }
+    .gigs a {
+      gap: 0.3rem 0.2rem;
+      padding-block: 1rem;
+    }
+    .gigs .detail {
+      font-size: 0.8rem;
+    }
+    .gigs .arrow :global(svg) {
+      width: 17px;
+    }
+  }
+</style>

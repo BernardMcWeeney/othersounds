@@ -184,6 +184,73 @@
       "name": "featured",
       "label": "Homepage features",
       "items": []
+    },
+    {
+      "name": "rotation",
+      "label": "On rotation",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Fontaines D.C. — Favourite",
+          "url": "https://music.apple.com/ie/album/favourite/1737990072?i=1737990517"
+        },
+        {
+          "type": "custom",
+          "label": "CMAT — Take A Sexy Picture Of Me",
+          "url": "https://music.apple.com/ie/album/take-a-sexy-picture-of-me/1802736479?i=1802736661"
+        },
+        {
+          "type": "custom",
+          "label": "Just Mustard — Still",
+          "url": "https://music.apple.com/ie/album/still/1783185818?i=1783185820"
+        },
+        {
+          "type": "custom",
+          "label": "Saint Sister — Dynamite",
+          "url": "https://music.apple.com/ie/album/dynamite/1556216818?i=1556216820"
+        },
+        {
+          "type": "custom",
+          "label": "Lankum — Go Dig My Grave",
+          "url": "https://music.apple.com/ie/album/go-dig-my-grave/1664242682?i=1664242687"
+        }
+      ]
+    },
+    {
+      "name": "gig-guide",
+      "label": "Gig guide",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Dublin — Whelan’s",
+          "url": "https://www.whelanslive.com/events/"
+        },
+        {
+          "type": "custom",
+          "label": "Belfast — Limelight",
+          "url": "https://www.limelightbelfast.com/"
+        },
+        {
+          "type": "custom",
+          "label": "Cork — Cyprus Avenue",
+          "url": "https://www.cyprusavenue.ie/gigs"
+        },
+        {
+          "type": "custom",
+          "label": "Galway — Róisín Dubh",
+          "url": "https://roisindubh.net/listings/"
+        },
+        {
+          "type": "custom",
+          "label": "Limerick — Dolan’s",
+          "url": "https://www.dolans.ie/whats-on-limerick"
+        },
+        {
+          "type": "custom",
+          "label": "Derry — Nerve Centre",
+          "url": "https://nervecentre.org/whats-on?topic=venue"
+        }
+      ]
     }
   ]
 }

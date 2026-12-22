@@ -6,13 +6,14 @@ interface Props {
   post: Article;
   image?: Article["data"]["featured_image"];
   record?: boolean;
+  wide?: boolean;
 }
-const { post, image, record } = Astro.props;
-const { title, short_title, publishedAt, terms, rating } = post.data;
+const { post, image, record, wide } = Astro.props;
+const { title, short_title, publishedAt, terms, rating, excerpt } = post.data;
 const category = terms?.category?.[0];
 ---
 
-<article class:list={["card", { record }]}>
+<article class:list={["card", { record, wide }]}>
   <div class="visual">
     <a href={"/posts/" + post.id} tabindex="-1" aria-hidden="true">
       {image ? (
@@ -47,6 +48,7 @@ const category = terms?.category?.[0];
         {short_title || title}
       </a>
     </h2>
+    {wide && excerpt && <p class="excerpt">{excerpt}</p>}
   </div>
 </article>
 
@@ -81,6 +83,35 @@ const category = terms?.category?.[0];
   .score span {
     font-size: 0.9rem;
     color: var(--color-muted);
+  }
+  .excerpt {
+    display: none;
+  }
+  @media (min-width: 960px) {
+    .wide {
+      display: grid;
+      grid-template-columns: 39% minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(1rem, 1.8vw, 2rem);
+    }
+    .wide > div + div {
+      margin-top: 0;
+    }
+    .wide h2 {
+      font-size: clamp(1.35rem, 1.85vw, 1.85rem);
+      margin-top: 0.75rem;
+      text-wrap: balance;
+    }
+    .excerpt {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 0.6rem;
+      color: #c4c3c6;
+      font-size: clamp(0.9rem, 1.08vw, 1.03rem);
+      line-height: 1.55;
+    }
   }
   @media (max-width: 760px) {
     .record h2 {

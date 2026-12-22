@@ -3,13 +3,16 @@ import { getSiteSettings } from "emdash";
 import Site from "../layouts/Site.astro";
 import ArticleGrid from "../components/ArticleGrid.astro";
 import Card from "../components/Card.astro";
+import MusicGuides from "../components/MusicGuides.astro";
+import Spotlight from "../components/Spotlight.astro";
 import Featured from "../components/Featured.astro";
 import Icon from "../components/Icon.astro";
 import { categories, homepage, imageUrl } from "../lib/articles";
 
-const { slides, latest, records } = await homepage();
+const { slides, latest, records, archive, playlist, tracks, venues } = await homepage();
 const settings = slides.length ? null : await getSiteSettings();
-const sections = slides.length || latest.length || records.length ? [] : await categories();
+const sections = slides.length || latest.length || records.length || archive || playlist
+  ? [] : await categories();
 const cards = ["reviews", "live", "interviews"].flatMap((slug) =>
   sections.filter((t) => t.slug === slug),
 );
@@ -71,15 +74,24 @@ const cards = ["reviews", "live", "interviews"].flatMap((slug) =>
         </a>
       </div>
       <div class="sleeves" style={`--count:${records.length}`}>
-        {records.map((post) => <Card post={post} image={post.data.cover_art} record />)}
+        {records.map((post) => (
+          <Card post={post} image={post.data.cover_art} record wide={records.length === 2} />
+        ))}
       </div>
     </section>
   )}
+  {tracks.length > 0 && <MusicGuides kind="rotation" links={tracks} />}
+  {archive && <Spotlight post={archive} />}
+  {venues.length > 0 && <MusicGuides kind="gigs" links={venues} />}
+  {playlist && <Spotlight post={playlist.post} playlistId={playlist.id} />}
 </Site>
 
 <style>
   .listing + .records {
     border-top: 1px solid #ffffff24;
+  }
+  .listing {
+    padding-bottom: clamp(2.5rem, 4vw, 4.5rem);
   }
   .sleeves {
     display: grid;

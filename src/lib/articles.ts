@@ -10,7 +10,7 @@ import {
 } from "emdash";
 
 import seed from "../../seed/seed.json";
-import { homepageSections } from "./homepage";
+import { guideLinks, homepageSections } from "./homepage";
 
 export type Section = Pick<TaxonomyTerm, "slug" | "label" | "description">;
 export type Article = ContentEntry<InferCollectionData<"posts">>;
@@ -43,16 +43,17 @@ export function imageUrl(image: Article["data"]["featured_image"]) {
 }
 
 export async function homepage() {
-  const [{ entries }, reviews, menu] = await Promise.all([
-    articles(13),
-    articles(7, "reviews"),
+  const [{ entries, hasMore }, menu, rotation, venues] = await Promise.all([
+    articles(15),
     getMenu("featured"),
+    getMenu("rotation"),
+    getMenu("gig-guide"),
   ]);
   const slugs = (menu?.items ?? []).flatMap(({ url }) => {
     const slug = decodeSlug(url.match(/^\/posts\/([^/?#]+)\/?$/)?.[1]);
     return slug ? [slug] : [];
   });
-  const picks = await Promise.all(
+  const selected = Promise.all(
     [...new Set(slugs)].slice(0, 3).map(async (slug) => {
       const recent = entries.find((post) => post.id === slug);
       if (recent) return recent;
@@ -61,11 +62,38 @@ export async function homepage() {
       return entry;
     }),
   );
-  return homepageSections(
-    entries,
-    picks.filter((post) => post !== null),
-    reviews.entries,
-  );
+
+  // When the whole back catalogue fits on the first page, reuse those posts.
+  async function section(slug: string) {
+    if (hasMore) return (await articles(9, slug)).entries;
+    return entries.filter((post) => post.data.terms?.category?.some((term) => term.slug === slug));
+  }
+  async function archive() {
+    if (!hasMore) return entries.toReversed();
+    const result = await getEmDashCollection("posts", {
+      limit: 8,
+      orderBy: { published_at: "asc" },
+    });
+    if (result.error) throw result.error;
+    return result.entries;
+  }
+  const [picks, reviews, features, oldest] = await Promise.all([
+    selected,
+    section("reviews"),
+    section("features"),
+    archive(),
+  ]);
+  return {
+    ...homepageSections(
+      entries,
+      picks.filter((post) => post !== null),
+      reviews,
+      features,
+      oldest,
+    ),
+    tracks: guideLinks(rotation?.items ?? []),
+    venues: guideLinks(venues?.items ?? []),
+  };
 }
 
 export async function categories(): Promise<Section[]> {
