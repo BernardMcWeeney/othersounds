@@ -8,7 +8,8 @@ export default defineConfig({
     compatibilityDate: "2026-12-17",
     compatibilityFlags: ["nodejs_compat"],
     entrypoint: "./src/worker.ts",
-    workersDev: true,
+    domains: ["othersounds.ie"],
+    workersDev: false,
     previewUrls: false,
     observability: {
       enabled: true,

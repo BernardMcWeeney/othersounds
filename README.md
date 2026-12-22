@@ -45,14 +45,14 @@ Use `npx astro dev stop` before previewing and `npx astro preview stop` when don
 
 ## Deployment
 
-The project uses the Cloudflare CLI and `cloudflare.config.ts` to target the **othersounds-v2** Worker. The production hostname is `othersounds.ie`.
+The project uses the Cloudflare CLI and `cloudflare.config.ts` to target the **othersounds-v2** Worker. The production hostname is `othersounds.ie`. Every push to `main` on [GitHub](https://github.com/BernardMcWeeney/othersounds) starts Cloudflare Workers Builds. The production trigger runs `npm run build` then `npx cf deploy --prebuilt`. Other branches do not publish.
 
 For a manual update to the Worker, verify the Cloudflare account and target, then run `npm run deploy` with a signed-in Cloudflare CLI. Keep the two runtime secrets configured on the Worker.
 
 - `EMDASH_ENCRYPTION_KEY` protects private settings. Keep a secure backup before changing infrastructure.
 - `OTHERSOUNDS_SETUP_KEY` gates first registration through a short-lived, signed, HTTP-only cookie. Setup closes after the first administrator registers.
 
-The Worker asks search engines to skip its workers.dev hostname. Before moving a site with a registered account to a different hostname, arrange recovery or register a passkey for the destination using the [EmDash domain migration guide](https://docs.emdashcms.com/guides/change-domain/). Passkeys are tied to the hostname.
+The production configuration disables the workers.dev address. Before moving a site with a registered account to a different hostname, arrange recovery or register a passkey for the destination using the [EmDash domain migration guide](https://docs.emdashcms.com/guides/change-domain/). Passkeys are tied to the hostname.
 
 ## Credits
 
