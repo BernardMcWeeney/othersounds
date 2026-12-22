@@ -17,14 +17,14 @@ The admin UI is at `http://localhost:4321/_emdash/admin`.
 | ------------------------ | ---------------------------------------------------------------------------------- |
 | `astro.config.mjs`       | Astro config with `emdash()` integration, database, and storage                    |
 | `src/live.config.ts`     | EmDash loader registration (boilerplate -- don't modify)                           |
-| `seed/seed.json`         | Schema definition + demo content (collections, fields, taxonomies, menus, widgets) |
+| `seed/seed.json`         | Empty editorial schema, categories and navigation |
 | `emdash-env.d.ts`        | Generated types for collections (auto-regenerated on dev server start)             |
-| `src/layouts/Base.astro` | Base layout with EmDash wiring (menus, search, page contributions)                 |
+| `src/layouts/Site.astro` | Base layout with EmDash wiring (menus, search, page contributions)                 |
 | `src/pages/`             | Astro pages -- all server-rendered                                                 |
 
 ## Skills
 
-Agent skills are in `.agents/skills/`. Load them when working on specific tasks:
+Use these EmDash skills when installed for the relevant task:
 
 - **building-emdash-site** -- Querying content, rendering Portable Text, schema design, seed files, site features (menus, widgets, search, SEO, comments, bylines). Start here.
 - **creating-plugins** -- Building EmDash plugins with hooks, storage, admin UI, API routes, and Portable Text block types.
@@ -34,7 +34,7 @@ Agent skills are in `.agents/skills/`. Load them when working on specific tasks:
 
 The EmDash docs are available as an MCP server at `https://docs.emdashcms.com/mcp`. When you need to verify an API, hook, config option, field type, or pattern, call `search_docs` against the live documentation rather than relying on training-data recall. The docs reflect current behaviour; assumptions may not.
 
-This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json` so Claude Code, Cursor, and VS Code auto-discover the docs server. Other tools (OpenCode, Windsurf, etc.) need a manual one-time setup -- see [docs.emdashcms.com/docs-mcp](https://docs.emdashcms.com/docs-mcp).
+See [the documentation server guide](https://docs.emdashcms.com/docs-mcp) for setup.
 
 ## Rules
 
@@ -46,20 +46,8 @@ This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`
 
 ## Other Sounds
 
-Other Sounds is an editorial music site built from the EmDash Cloudflare blog template. Deploy with `npm run deploy` to the `othersounds` Worker. Wrangler uses the `DB` and `MEDIA` bindings for D1 and R2, and Astro provisions Workers KV sessions. Keep the upstream worker entry point and live content loader compatible with the installed EmDash version.
+Other Sounds runs on the `othersounds-v2` Worker at `othersounds.ie`. Use `cloudflare.config.ts` for deploying this project. The build uses the Cloudflare CLI, the `DB` D1 binding, `MEDIA` R2, `SESSION` KV, an Images binding and EmDash editing rooms. Setup uses private Worker secrets.
 
-| Path | Content |
-| ---- | ------- |
-| `/` | The Homepage entry, featured review, On Rotation picks, latest reviews, and artists |
-| `/reviews`, `/gigs`, `/deep-dives`, `/playlists`, `/notes` | Story sections backed by the `category` taxonomy |
-| `/archive`, `/posts/[slug]` | Story archive and detail pages |
-| `/artists`, `/artists/[slug]` | Artist profiles and stories grouped by artist tag |
-| `/search`, `/rss.xml` | Search and the story feed |
+The seed declares Articles (`posts`) with optional review artwork, short headline and rating, Pages (`pages`), a category taxonomy and the primary menu. Keep the seed free of example posts, demo accounts and media imports. Never commit generated secrets or local simulator state. Mirror changes to the editorial schema in both EmDash and the starter seed.
 
-## Schema and upgrades
-
-The seed defines `posts`, `pages`, `homepage`, `rotation`, `artists`, and `songs`. Stories retain the `posts` collection and route so the EmDash templates and stored references continue to work. The homepage uses the `home` entry and its featured story reference. Rotation picks can reference a story or use a listening URL. The `primary` menu supplies site navigation.
-
-Keep public content server-rendered and use EmDash query and UI APIs. Spread each entry’s `edit` attributes onto the elements that render its editable fields. Keep design overrides in `src/styles/theme.css` and the relevant Astro pages and components. Register generated collection and Worker types through `emdash-env.d.ts` and `worker-configuration.d.ts`.
-
-Update matching versions of `emdash` and `@emdash-cms/cloudflare` together. Use the [EmDash updater](https://docs.emdashcms.com/deployment/updating/) to review package and migration changes. For a deployed site's schema, apply changes through EmDash and mirror them in the seed for fresh installs. See [schema evolution](https://docs.emdashcms.com/deployment/schema-evolution/).
+Use `src/styles/theme.css` for global styles. The homepage, archive and content pages are server-rendered. Register generated EmDash types in `emdash-env.d.ts` and use the generated Cloudflare types under `.cloudflare/types`. Update `emdash` and `@emdash-cms/cloudflare` together. See [the upgrade guide](https://docs.emdashcms.com/deployment/updating/) before a schema migration.

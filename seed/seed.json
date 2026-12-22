@@ -1,1523 +1,175 @@
 {
-	"$schema": "https://emdashcms.com/seed.schema.json",
-	"version": "1",
-	"meta": {
-		"name": "Other Sounds",
-		"description": "Music beyond the mainstream.",
-		"author": "Bernard McWeeney"
-	},
-	"settings": {
-		"title": "Other Sounds",
-		"tagline": "Listen differently.",
-		"timezone": "Europe/Dublin"
-	},
-	"collections": [
-		{
-			"slug": "posts",
-			"label": "Stories",
-			"labelSingular": "Story",
-			"fields": [
-				{
-					"slug": "title",
-					"label": "Title",
-					"type": "string",
-					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "display_title",
-					"label": "Short headline",
-					"type": "string"
-				},
-				{
-					"slug": "featured_image",
-					"label": "Cover artwork",
-					"type": "image"
-				},
-				{
-					"slug": "excerpt",
-					"label": "Excerpt",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "content",
-					"label": "Body",
-					"type": "portableText",
-					"searchable": true
-				},
-				{
-					"slug": "rating",
-					"label": "Rating out of 10",
-					"type": "number",
-					"validation": {
-						"min": 0,
-						"max": 10
-					}
-				},
-				{
-					"slug": "release_year",
-					"label": "Release year",
-					"type": "string"
-				},
-				{
-					"slug": "record_label",
-					"label": "Record label",
-					"type": "string"
-				},
-				{
-					"slug": "listening_format",
-					"label": "Listening format",
-					"type": "string"
-				},
-				{
-					"slug": "listened_on",
-					"label": "Listening date",
-					"type": "string"
-				},
-				{
-					"slug": "standout_tracks",
-					"label": "Standout tracks",
-					"type": "string"
-				},
-				{
-					"slug": "listen_url",
-					"label": "Listen URL",
-					"type": "url"
-				},
-				{
-					"slug": "original_date",
-					"label": "Original publication date",
-					"type": "datetime"
-				},
-				{
-					"slug": "review_type",
-					"label": "Review type",
-					"type": "string"
-				},
-				{
-					"slug": "platform",
-					"label": "Listening platform",
-					"type": "string"
-				},
-				{
-					"slug": "mood",
-					"label": "Playlist mood",
-					"type": "string"
-				},
-				{
-					"slug": "embed_url",
-					"label": "Player embed URL",
-					"type": "url"
-				},
-				{
-					"slug": "legacy_seo_title",
-					"label": "Migrated SEO title",
-					"type": "string"
-				},
-				{
-					"slug": "legacy_seo_description",
-					"label": "Migrated SEO description",
-					"type": "text"
-				},
-				{
-					"slug": "legacy_seo_image",
-					"label": "Migrated SEO image",
-					"type": "image"
-				}
-			],
-			"supports": [
-				"drafts",
-				"revisions",
-				"preview",
-				"search",
-				"seo"
-			],
-			"urlPattern": "/posts/{slug}"
-		},
-		{
-			"slug": "pages",
-			"label": "Pages",
-			"labelSingular": "Page",
-			"fields": [
-				{
-					"slug": "title",
-					"label": "Title",
-					"type": "string",
-					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "content",
-					"label": "Body",
-					"type": "portableText",
-					"searchable": true
-				}
-			],
-			"supports": [
-				"drafts",
-				"revisions",
-				"preview",
-				"search",
-				"seo"
-			],
-			"urlPattern": "/pages/{slug}"
-		},
-		{
-			"slug": "homepage",
-			"label": "Homepage",
-			"labelSingular": "Homepage",
-			"fields": [
-				{
-					"slug": "title",
-					"label": "Title",
-					"type": "string",
-					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "headline",
-					"label": "Headline",
-					"type": "string",
-					"required": true
-				},
-				{
-					"slug": "accent",
-					"label": "Headline accent",
-					"type": "string"
-				},
-				{
-					"slug": "description",
-					"label": "Description",
-					"type": "text"
-				},
-				{
-					"slug": "hero_image",
-					"label": "Featured artwork override",
-					"type": "image"
-				},
-				{
-					"slug": "featured_story",
-					"label": "Featured story",
-					"type": "reference",
-					"validation": {
-						"targetCollection": "posts"
-					}
-				},
-				{
-					"slug": "feature_label",
-					"label": "Featured story label",
-					"type": "string"
-				},
-				{
-					"slug": "rotation_label",
-					"label": "On Rotation heading",
-					"type": "string"
-				},
-				{
-					"slug": "reviews_label",
-					"label": "Latest Reviews heading",
-					"type": "string"
-				}
-			],
-			"supports": [
-				"drafts",
-				"revisions",
-				"preview"
-			],
-			"urlPattern": "/"
-		},
-		{
-			"slug": "rotation",
-			"label": "On Rotation",
-			"labelSingular": "Pick",
-			"fields": [
-				{
-					"slug": "title",
-					"label": "Title",
-					"type": "string",
-					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "label",
-					"label": "Slot label",
-					"type": "string",
-					"required": true
-				},
-				{
-					"slug": "subtitle",
-					"label": "Subtitle",
-					"type": "string"
-				},
-				{
-					"slug": "position",
-					"label": "Position",
-					"type": "integer",
-					"required": true
-				},
-				{
-					"slug": "featured_image",
-					"label": "Cover artwork",
-					"type": "image"
-				},
-				{
-					"slug": "listen_url",
-					"label": "Listen URL",
-					"type": "url"
-				},
-				{
-					"slug": "story",
-					"label": "Related story",
-					"type": "reference",
-					"validation": {
-						"targetCollection": "posts"
-					}
-				}
-			],
-			"supports": [
-				"drafts",
-				"revisions",
-				"preview"
-			]
-		},
-		{
-			"slug": "artists",
-			"label": "Artists",
-			"labelSingular": "Artist",
-			"fields": [
-				{
-					"slug": "title",
-					"label": "Title",
-					"type": "string",
-					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "featured_image",
-					"label": "Cover artwork",
-					"type": "image"
-				},
-				{
-					"slug": "content",
-					"label": "Body",
-					"type": "portableText",
-					"searchable": true
-				},
-				{
-					"slug": "listen_url",
-					"label": "Listen URL",
-					"type": "url"
-				},
-				{
-					"slug": "origin",
-					"label": "Origin",
-					"type": "string"
-				},
-				{
-					"slug": "founded",
-					"label": "Formed",
-					"type": "string"
-				},
-				{
-					"slug": "genre",
-					"label": "Genre",
-					"type": "string"
-				},
-				{
-					"slug": "record_label",
-					"label": "Record label",
-					"type": "string"
-				},
-				{
-					"slug": "website_url",
-					"label": "Official website",
-					"type": "url"
-				}
-			],
-			"supports": [
-				"drafts",
-				"revisions",
-				"preview",
-				"search",
-				"seo"
-			],
-			"urlPattern": "/artists/{slug}"
-		},
-		{
-			"slug": "songs",
-			"label": "Songs",
-			"labelSingular": "Song",
-			"supports": [
-				"drafts",
-				"revisions"
-			],
-			"fields": [
-				{
-					"slug": "title",
-					"label": "Title",
-					"type": "string",
-					"required": true
-				},
-				{
-					"slug": "artist",
-					"label": "Artist",
-					"type": "reference",
-					"validation": {
-						"targetCollection": "artists"
-					}
-				},
-				{
-					"slug": "album",
-					"label": "Album review",
-					"type": "reference",
-					"validation": {
-						"targetCollection": "posts"
-					}
-				},
-				{
-					"slug": "featured_image",
-					"label": "Cover artwork",
-					"type": "image"
-				},
-				{
-					"slug": "released",
-					"label": "Release date",
-					"type": "datetime"
-				},
-				{
-					"slug": "spotify_url",
-					"label": "Spotify URL",
-					"type": "url"
-				},
-				{
-					"slug": "spotify_embed_url",
-					"label": "Spotify embed URL",
-					"type": "url"
-				},
-				{
-					"slug": "youtube_url",
-					"label": "YouTube URL",
-					"type": "url"
-				},
-				{
-					"slug": "apple_music_url",
-					"label": "Apple Music URL",
-					"type": "url"
-				}
-			]
-		}
-	],
-	"taxonomies": [
-		{
-			"name": "category",
-			"label": "Sections",
-			"labelSingular": "Section",
-			"hierarchical": true,
-			"collections": [
-				"posts"
-			],
-			"terms": [
-				{
-					"slug": "reviews",
-					"label": "Reviews",
-					"description": "Full-album listening notes for new releases and older records worth another spin."
-				},
-				{
-					"slug": "gigs",
-					"label": "Gigs",
-					"description": "Venue notes, set memories, and nights that linger."
-				},
-				{
-					"slug": "deep-dives",
-					"label": "Deep Dives",
-					"description": "Closer listens to the artists, records, and scenes behind the music."
-				},
-				{
-					"slug": "playlists",
-					"label": "Playlists",
-					"description": "Curated by mood, moment, and what sounds right together."
-				},
-				{
-					"slug": "notes",
-					"label": "Notes",
-					"description": "Quick thoughts from the listening desk."
-				}
-			]
-		},
-		{
-			"name": "tag",
-			"label": "Tags",
-			"labelSingular": "Tag",
-			"hierarchical": false,
-			"collections": [
-				"posts"
-			],
-			"terms": [
-				{
-					"slug": "sam-fender",
-					"label": "Sam Fender"
-				},
-				{
-					"slug": "wet-leg",
-					"label": "Wet Leg"
-				},
-				{
-					"slug": "the-cure",
-					"label": "The Cure"
-				},
-				{
-					"slug": "newdad",
-					"label": "NewDad"
-				},
-				{
-					"slug": "journey",
-					"label": "Journey"
-				}
-			]
-		},
-		{
-			"name": "label",
-			"label": "Record labels",
-			"labelSingular": "Record label",
-			"hierarchical": false,
-			"collections": [
-				"posts",
-				"artists"
-			],
-			"terms": [
-				{
-					"slug": "polydor",
-					"label": "Polydor"
-				},
-				{
-					"slug": "atlantic-records",
-					"label": "Atlantic Records"
-				}
-			]
-		}
-	],
-	"bylines": [
-		{
-			"id": "bernard",
-			"slug": "bernard-mcweeney",
-			"displayName": "Bernard McWeeney"
-		}
-	],
-	"menus": [
-		{
-			"name": "primary",
-			"label": "Primary Navigation",
-			"items": [
-				{
-					"type": "custom",
-					"label": "Home",
-					"url": "/"
-				},
-				{
-					"type": "custom",
-					"label": "Reviews",
-					"url": "/reviews"
-				},
-				{
-					"type": "custom",
-					"label": "Gigs",
-					"url": "/gigs"
-				},
-				{
-					"type": "custom",
-					"label": "Deep Dives",
-					"url": "/deep-dives"
-				},
-				{
-					"type": "custom",
-					"label": "Playlists",
-					"url": "/playlists"
-				},
-				{
-					"type": "custom",
-					"label": "Notes",
-					"url": "/notes"
-				},
-				{
-					"type": "custom",
-					"label": "Artists",
-					"url": "/artists"
-				},
-				{
-					"type": "custom",
-					"label": "Archive",
-					"url": "/archive"
-				}
-			]
-		}
-	],
-	"widgetAreas": [
-		{
-			"name": "sidebar",
-			"label": "Story sidebar",
-			"description": "Optional widgets alongside single stories",
-			"widgets": []
-		},
-		{
-			"name": "footer",
-			"label": "Footer",
-			"widgets": []
-		}
-	],
-	"content": {
-		"posts": [
-			{
-				"id": "the-cure-disintegration",
-				"slug": "the-cure-disintegration",
-				"status": "published",
-				"data": {
-					"title": "The Cure’s Beautiful Masterpiece: A Review of Disintegration",
-					"display_title": "The Cure — Disintegration",
-					"featured_image": {
-						"$media": {
-							"url": "https://bernardontheaux.com/api/media/file/CureDisintegration.jpg",
-							"filename": "CureDisintegration.jpg",
-							"alt": "Disintegration by The Cure "
-						}
-					},
-					"content": [],
-					"original_date": "2019-04-09T12:00:00.000Z",
-					"review_type": "album",
-					"rating": 10,
-					"record_label": "Polydor",
-					"release_year": "1989",
-					"listening_format": "Digital",
-					"listened_on": "9 April 2019",
-					"standout_tracks": "Picture of You, Lovesong, Lullaby, Disintegration",
-					"legacy_seo_title": "The Cure's beautiful masterpeice | Bernard on the Aux"
-				},
-				"taxonomies": {
-					"category": [
-						"reviews"
-					],
-					"label": [
-						"polydor"
-					],
-					"tag": [
-						"the-cure"
-					]
-				},
-				"bylines": [
-					{
-						"byline": "bernard"
-					}
-				]
-			},
-			{
-				"id": "people-watching-sam-fender",
-				"slug": "people-watching-sam-fender",
-				"status": "published",
-				"data": {
-					"title": "People Watching - The best thing Sam has produced!",
-					"display_title": "Sam Fender — People Watching",
-					"excerpt": "People Watching is arguably one of Sam Fender's finest pieces of work to date. The album feels confident, expansive, and deeply human, blending his sharp storytelling with sweeping, anthemic production. Fender's gift for observing ordinary lives and turning them into powerful narratives is at its peak here, with songs that balance vulnerability, social commentary, and soaring indie-rock energy. It's an album that sounds both intimate and stadium-ready — proof that Sam Fender continues to grow not just as a songwriter, but as one of the most compelling voices in modern British music.",
-					"featured_image": {
-						"$media": {
-							"url": "https://bernardontheaux.com/api/media/file/sam-fender.png",
-							"filename": "sam-fender.png",
-							"alt": "People Watching - Album Art"
-						}
-					},
-					"content": [],
-					"original_date": "2026-03-01T12:00:00.000Z",
-					"review_type": "album",
-					"rating": 10,
-					"record_label": "Polydor",
-					"release_year": "2025",
-					"listening_format": "Stream",
-					"listened_on": "28 February 2025",
-					"standout_tracks": "People Watching, Arm's Length, Little Bit Closer",
-					"legacy_seo_title": "The best thing Sam has produced | Bernard on the Aux",
-					"legacy_seo_description": "People Watching is arguably one of Sam Fender's finest pieces of work to date. The album feels confident, expansive, and deeply human."
-				},
-				"taxonomies": {
-					"category": [
-						"reviews"
-					],
-					"label": [
-						"polydor"
-					],
-					"tag": [
-						"sam-fender"
-					]
-				},
-				"bylines": [
-					{
-						"byline": "bernard"
-					}
-				]
-			},
-			{
-				"id": "mangetout-wetleg",
-				"slug": "mangetout-wetleg",
-				"status": "published",
-				"data": {
-					"title": "Wet Leg return with a bang on \"Mangetout\" - sharp, chaotic and irresistibly fun",
-					"display_title": "Wet Leg — Mangetout",
-					"excerpt": "A blast of wiry guitars, half-spoken swagger and deadpan wit, \"Mangetout\" feels like Wet Leg fully leaning into the messy, playful energy that made them so compelling in the first place. It's punchy, strange and instantly memorable — the kind of track that sounds like it could fall apart at any moment but somehow holds together perfectly.",
-					"featured_image": {
-						"$media": {
-							"url": "https://bernardontheaux.com/api/media/file/wet%20leg%20-%20mangetout.jpeg",
-							"filename": "wet leg - mangetout.jpeg",
-							"alt": "wet leg - mangetout"
-						}
-					},
-					"content": [],
-					"original_date": "2026-03-16T12:00:00.000Z",
-					"review_type": "album",
-					"rating": 9,
-					"record_label": "Polydor",
-					"release_year": "2025",
-					"listening_format": "Stream",
-					"listened_on": "16 March 2026",
-					"standout_tracks": "Mangetout",
-					"legacy_seo_title": "Wet Leg return with a bang on \"Mangetout\" — sharp, chaotic and irresistibly fun | Bernard on the Aux",
-					"legacy_seo_description": "A blast of wiry guitars, half-spoken swagger and deadpan wit, \"Mangetout\" feels like Wet Leg fully leaning into the messy, playful energy that made them so compelling in the first place. It's punchy, strange and instantly memorable — the kind of track that sounds like it could fall apart at any moment but somehow holds together perfectly."
-				},
-				"taxonomies": {
-					"category": [
-						"reviews"
-					],
-					"label": [
-						"polydor"
-					],
-					"tag": [
-						"wet-leg"
-					]
-				},
-				"bylines": [
-					{
-						"byline": "bernard"
-					}
-				]
-			},
-			{
-				"id": "the-cure-songs-of-a-lost-world",
-				"slug": "the-cure-songs-of-a-lost-world",
-				"status": "published",
-				"data": {
-					"title": "The Cure Deliver Perfection - \"Songs of a Lost World\" Is a Masterpiece and Proof They're Still Untouchable",
-					"display_title": "The Cure — Songs of a Lost World",
-					"excerpt": "There's a quiet confidence running through Songs of a Lost World — no urgency, no need to prove anything. Just expansive, immersive songwriting that pulls you under and refuses to let go, track after track.",
-					"featured_image": {
-						"$media": {
-							"url": "https://bernardontheaux.com/api/media/file/Songs_of_a_Lost_World_the_Cure.jpg",
-							"filename": "Songs_of_a_Lost_World_the_Cure.jpg",
-							"alt": "Songs of a Lost World"
-						}
-					},
-					"content": [],
-					"original_date": "2026-03-17T12:00:00.000Z",
-					"review_type": "album",
-					"rating": 10,
-					"record_label": "Polydor",
-					"release_year": "2024",
-					"listening_format": "Digital",
-					"listened_on": "17 March 2026",
-					"standout_tracks": "Alone, All I Ever Was, Endsong, I Can Never Say Goodbye",
-					"legacy_seo_title": "The Cure Deliver Perfection - \"Songs of a Lost World\" Is a Masterpiece and Proof They're Still Untouchable | Bernard on the Aux",
-					"legacy_seo_description": "There's a quiet confidence running through Songs of a Lost World — no urgency, no need to prove anything. Just expansive, immersive songwriting that pulls you under and refuses to let go, track after track."
-				},
-				"taxonomies": {
-					"category": [
-						"reviews"
-					],
-					"label": [
-						"polydor"
-					],
-					"tag": [
-						"the-cure"
-					]
-				},
-				"bylines": [
-					{
-						"byline": "bernard"
-					}
-				]
-			},
-			{
-				"id": "the-cure-the-hits",
-				"slug": "the-cure-the-hits",
-				"status": "published",
-				"data": {
-					"title": "The Cure Essentials: Every Song Is a Classic",
-					"display_title": "The Cure Essentials",
-					"excerpt": "“The Cure Essentials: Every Song Is a Classic” — A definitive collection of the most iconic tracks from The Cure, featuring timeless hits, dark post-punk vibes, and unforgettable melodies that shaped alternative music.",
-					"featured_image": {
-						"$media": {
-							"url": "https://bernardontheaux.com/api/media/file/thecure.jpg",
-							"filename": "thecure.jpg",
-							"alt": "The Cure Essentials: Every Song Is a Classic"
-						}
-					},
-					"content": [],
-					"original_date": "2026-04-04T12:00:00.000Z",
-					"listen_url": "https://open.spotify.com/playlist/15P1mMaYHFMUtRoxbKrRgV?si=15af78dd4da3405b",
-					"platform": "Spotify",
-					"mood": "Classic Cure",
-					"embed_url": "https://open.spotify.com/embed/playlist/15P1mMaYHFMUtRoxbKrRgV?utm_source=generator",
-					"legacy_seo_title": "The Cure Essentials: Every Song Is a Classic | Bernard on the Aux",
-					"legacy_seo_description": "“The Cure Essentials: Every Song Is a Classic” — A definitive collection of the most iconic tracks from The Cure, featuring timeless hits, dark post-punk vibes, and unforgettable melodies that shaped alternative music."
-				},
-				"taxonomies": {
-					"category": [
-						"playlists"
-					],
-					"label": [],
-					"tag": [
-						"the-cure"
-					]
-				},
-				"bylines": [
-					{
-						"byline": "bernard"
-					}
-				]
-			},
-			{
-				"id": "newdad-altar",
-				"slug": "newdad-altar",
-				"status": "published",
-				"data": {
-					"title": "NewDad — Altar",
-					"display_title": "NewDad — Altar",
-					"featured_image": {
-						"$media": {
-							"url": "https://bernardontheaux.com/api/media/file/altar-newdad.jpeg",
-							"filename": "altar-newdad.jpeg",
-							"alt": "Altar NewDad"
-						}
-					},
-					"content": [],
-					"original_date": "2026-04-05T12:00:00.000Z",
-					"review_type": "album",
-					"rating": 9,
-					"record_label": "Polydor",
-					"listening_format": "Stream",
-					"listened_on": "5 April 2026",
-					"legacy_seo_title": "Altar | Bernard on the Aux"
-				},
-				"taxonomies": {
-					"category": [
-						"reviews"
-					],
-					"label": [
-						"polydor"
-					],
-					"tag": [
-						"newdad"
-					]
-				},
-				"bylines": [
-					{
-						"byline": "bernard"
-					}
-				]
-			}
-		],
-		"pages": [
-			{
-				"id": "about",
-				"slug": "about",
-				"status": "published",
-				"data": {
-					"title": "About Other Sounds",
-					"content": [
-						{
-							"_type": "block",
-							"_key": "b0",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b0s0",
-									"text": "A personal, passion-driven music review and listening log.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b1",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b1s0",
-									"text": "Bernard On The Aux",
-									"marks": [
-										"strong"
-									]
-								},
-								{
-									"_type": "span",
-									"_key": "b1s1",
-									"text": " is a place for honest music writing. It prioritizes listening, context, and memory over speed, hype, or blanket coverage.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b2",
-							"style": "h2",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b2s0",
-									"text": "What you'll find here",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b3",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b3s0",
-									"text": "Album reviews — Full-album listening notes for new releases and older records revisited.",
-									"marks": []
-								}
-							],
-							"listItem": "bullet",
-							"level": 1
-						},
-						{
-							"_type": "block",
-							"_key": "b4",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b4s0",
-									"text": "Gig diaries — Concert notes for shows actually attended. The room, the set, the memory.",
-									"marks": []
-								}
-							],
-							"listItem": "bullet",
-							"level": 1
-						},
-						{
-							"_type": "block",
-							"_key": "b5",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b5s0",
-									"text": "Deep dives — Longer reads on artists, genres, and eras that deserve a slower pace.",
-									"marks": []
-								}
-							],
-							"listItem": "bullet",
-							"level": 1
-						},
-						{
-							"_type": "block",
-							"_key": "b6",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b6s0",
-									"text": "Playlists — Curated sequences tied to posts, themes, or moods.",
-									"marks": []
-								}
-							],
-							"listItem": "bullet",
-							"level": 1
-						},
-						{
-							"_type": "block",
-							"_key": "b7",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b7s0",
-									"text": "Listening notes — Short notes when a moment deserves saving.",
-									"marks": []
-								}
-							],
-							"listItem": "bullet",
-							"level": 1
-						},
-						{
-							"_type": "block",
-							"_key": "b8",
-							"style": "h2",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b8s0",
-									"text": "The approach",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b9",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b9s0",
-									"text": "This isn't a news site. There's no race to be first, no algorithm to feed, no content calendar to meet. The goal is simple: listen properly, then write about it when there's something worth saying.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b10",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b10s0",
-									"text": "Reviews lean toward records that reward full attention — albums that unfold over time, not just collections of singles. The writing focuses on what a record sounds like, how it sits in a listening session, and why it might be worth your time.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b11",
-							"style": "h2",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b11s0",
-									"text": "Who's behind this",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b12",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b12s0",
-									"text": "Bernard. A listener, not a critic. Someone who prefers full albums over playlists, small venues over festivals, and context over hot takes.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b13",
-							"style": "h2",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b13s0",
-									"text": "Get in touch",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b14",
-							"style": "normal",
-							"markDefs": [
-								{
-									"_key": "b14s3l",
-									"_type": "link",
-									"href": "mailto:hello@bernardontheaux.com"
-								}
-							],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b14s0",
-									"text": "Questions, suggestions, or just want to talk music?",
-									"marks": []
-								},
-								{
-									"_type": "span",
-									"_key": "b14s1",
-									"text": " ",
-									"marks": []
-								},
-								{
-									"_type": "span",
-									"_key": "b14s2",
-									"text": " ",
-									"marks": []
-								},
-								{
-									"_type": "span",
-									"_key": "b14s3",
-									"text": "hello@bernardontheaux.com",
-									"marks": [
-										"b14s3l"
-									]
-								}
-							]
-						}
-					]
-				}
-			},
-			{
-				"id": "migrated-media",
-				"slug": "migrated-media",
-				"status": "draft",
-				"data": {
-					"title": "Migrated media",
-					"content": [
-						{
-							"_type": "gallery",
-							"_key": "migrated-gallery",
-							"images": [
-								{
-									"_key": "media-9",
-									"asset": {
-										"$media": {
-											"url": "https://bernardontheaux.com/api/media/file/Shame%2Bby%2BJamie%2BWdziekonski.webp",
-											"filename": "Shame+by+Jamie+Wdziekonski.webp",
-											"alt": "Shame Band"
-										}
-									},
-									"alt": "Shame Band"
-								},
-								{
-									"_key": "media-10",
-									"asset": {
-										"$media": {
-											"url": "https://bernardontheaux.com/api/media/file/Oingo%20Boingo.webp",
-											"filename": "Oingo Boingo.webp",
-											"alt": "Oingo Boingo"
-										}
-									},
-									"alt": "Oingo Boingo"
-								},
-								{
-									"_key": "media-12",
-									"asset": {
-										"$media": {
-											"url": "https://bernardontheaux.com/api/media/file/bernardontheaux.png",
-											"filename": "bernardontheaux.png",
-											"alt": "Bernard on The Aux"
-										}
-									},
-									"alt": "Bernard on The Aux"
-								}
-							]
-						}
-					]
-				}
-			}
-		],
-		"homepage": [
-			{
-				"id": "home",
-				"slug": "home",
-				"status": "published",
-				"data": {
-					"title": "Homepage",
-					"headline": "Listen",
-					"accent": "differently.",
-					"description": "Music beyond the mainstream.",
-					"featured_story": "$ref:newdad-altar",
-					"feature_label": "Album of the Month",
-					"rotation_label": "On Rotation",
-					"reviews_label": "Latest Reviews"
-				}
-			}
-		],
-		"rotation": [
-			{
-				"id": "featured-playlist",
-				"slug": "featured-playlist",
-				"status": "published",
-				"data": {
-					"title": "The Cure Essentials",
-					"label": "Featured playlist",
-					"subtitle": "The Cure · Spotify",
-					"position": 1,
-					"story": "$ref:the-cure-the-hits"
-				}
-			},
-			{
-				"id": "listening-now",
-				"slug": "listening-now",
-				"status": "published",
-				"data": {
-					"title": "Separate Ways (Worlds Apart)",
-					"label": "Listening now",
-					"subtitle": "Journey · Stuck In My Head!",
-					"position": 2,
-					"featured_image": {
-						"$media": {
-							"url": "https://bernardontheaux.com/api/media/file/journey.jpeg",
-							"filename": "journey.jpeg",
-							"alt": "Journeylogo"
-						}
-					},
-					"listen_url": "https://open.spotify.com/track/1pTw2cNrp9L3esxLAvWnN2?si=f0251115978b44b2"
-				}
-			}
-		],
-		"artists": [
-			{
-				"id": "sam-fender",
-				"slug": "sam-fender",
-				"status": "published",
-				"data": {
-					"title": "Sam Fender",
-					"featured_image": {
-						"$media": {
-							"url": "https://bernardontheaux.com/api/media/file/Sam-Fender-by-Sarah-Louise-Bennett-scaled.jpg",
-							"filename": "Sam-Fender-by-Sarah-Louise-Bennett-scaled.jpg",
-							"alt": "Sam Fender by Sarah Louise Bennett"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"_key": "b0",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b0s0",
-									"text": "Sam Fender is an English singer-songwriter from North Shields in northeast England, known for his powerful voice, widescreen indie rock sound, and socially observant lyrics. Drawing influence from artists like Bruce Springsteen and The War on Drugs, Fender blends anthemic guitar music with storytelling that often explores working-class life, politics, and personal struggles.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b1",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b1s0",
-									"text": "He broke through in 2018 with the single Play God, before releasing his acclaimed debut album Hypersonic Missiles in 2019, which debuted at number one in the UK. His second album Seventeen Going Under (2021) further established him as one of Britain's leading rock songwriters of his generation, praised for its emotional honesty and expansive sound.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b2",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b2s0",
-									"text": "Fender won the Critics' Choice award at the Brit Awards in 2019 and has built a reputation for huge, passionate live performances that mix stadium-sized choruses with deeply personal songwriting.",
-									"marks": []
-								}
-							]
-						}
-					],
-					"origin": "Newcastle, England",
-					"founded": "2018",
-					"genre": "Alt Rock",
-					"record_label": "Polydor",
-					"listen_url": "https://open.spotify.com/artist/6zlR5ttMfMNmwf2lecU9Cc?si=f485eccd2d004d62",
-					"website_url": "https://www.samfender.com/"
-				},
-				"taxonomies": {
-					"label": [
-						"polydor"
-					]
-				}
-			},
-			{
-				"id": "wet-leg",
-				"slug": "wet-leg",
-				"status": "published",
-				"data": {
-					"title": "Wet Leg",
-					"featured_image": {
-						"$media": {
-							"url": "https://bernardontheaux.com/api/media/file/wetleg.avif",
-							"filename": "wetleg.avif",
-							"alt": "wetleg"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"_key": "b0",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b0s0",
-									"text": "Wet Leg are a British indie rock band formed in 2019 on the Isle of Wight by childhood friends Rhian Teasdale and Hester Chambers. The band quickly became one of the most talked-about new acts in British indie music thanks to their sharp humour, minimal but punchy guitar sound, and playful, deadpan lyric style.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b1",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b1s0",
-									"text": "They first gained widespread attention in 2021 with their debut single Chaise Longue, whose witty spoken-word delivery and instantly memorable hook went viral online and introduced their offbeat personality to a global audience.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b2",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b2s0",
-									"text": "In 2022 they released their self-titled debut album Wet Leg, which topped the UK Albums Chart and was praised for blending indie rock, post-punk energy, and sarcastic storytelling. The album won Best Alternative Music Album at the Grammy Awards and also earned multiple awards at the Brit Awards, cementing the band as one of the defining indie acts of the early 2020s.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b3",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b3s0",
-									"text": "Although Teasdale and Chambers remain the creative core, Wet Leg perform live as a full band alongside touring members on bass, drums, and guitar. Their music is known for its blend of jagged indie riffs, surreal humour, and an intentionally chaotic, tongue-in-cheek attitude.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b4",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b4s0",
-									"text": "Since their breakthrough, Wet Leg have continued to build a reputation for energetic live shows and clever, irreverent songwriting that mixes punk spirit with modern indie pop sensibilities.",
-									"marks": []
-								}
-							]
-						}
-					]
-				},
-				"taxonomies": {
-					"label": []
-				}
-			},
-			{
-				"id": "the-cure",
-				"slug": "the-cure",
-				"status": "published",
-				"data": {
-					"title": "The Cure",
-					"featured_image": {
-						"$media": {
-							"url": "https://bernardontheaux.com/api/media/file/robert-smith-thecure.avif",
-							"filename": "robert-smith-thecure.avif",
-							"alt": "Robert Smith of The Cure"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"_key": "b0",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b0s0",
-									"text": "The Cure are an English rock band formed in 1978 in Crawley, West Sussex, by singer, guitarist and principal songwriter Robert Smith. Over more than four decades the band have become one of the most influential alternative rock acts in the world, known for blending melancholy atmospheres with bright pop melodies.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b1",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b1s0",
-									"text": "Emerging from the late-1970s post-punk scene, The Cure developed a distinctive sound that moved between dark, introspective albums and euphoric pop singles. Records such as Disintegration, Pornography, and Kiss Me, Kiss Me, Kiss Me helped define the gothic and alternative rock movements of the 1980s, while songs like Just Like Heaven, Friday I'm in Love, and Boys Don't Cry became enduring classics.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "b2",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b2s0",
-									"text": "Led consistently by Robert Smith, whose distinctive voice, guitar style and iconic appearance became synonymous with the band, The Cure have sold tens of millions of records worldwide and were inducted into the Rock and Roll Hall of Fame in 2019. Their influence continues to span generations of alternative, indie and gothic artists.",
-									"marks": []
-								}
-							]
-						}
-					],
-					"origin": "Crawley, England",
-					"founded": "1976",
-					"genre": "Alternative Rock",
-					"record_label": "Polydor",
-					"listen_url": "https://open.spotify.com/artist/7bu3H8JO7d0UbMoVzbo70s?si=naAS9RkNSGu9LzDI7fsK2A",
-					"website_url": "https://thecure.com"
-				},
-				"taxonomies": {
-					"label": [
-						"polydor"
-					]
-				}
-			},
-			{
-				"id": "newdad",
-				"slug": "newdad",
-				"status": "published",
-				"data": {
-					"title": "NewDad",
-					"featured_image": {
-						"$media": {
-							"url": "https://bernardontheaux.com/api/media/file/Julie-Dawson-NewDad-credit-Ceirios-Bebb.jpg",
-							"filename": "Julie-Dawson-NewDad-credit-Ceirios-Bebb.jpg",
-							"alt": "Julie Dawson of NewDad image by Ceirios Bebb"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"_key": "b0",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b0s0",
-									"text": "NewDad are an Irish indie rock band from Galway, formed in 2018. The band consists of Julie Dawson, Fiachra Parslow and Sean O'Dowd. During live performances, the band are currently joined by bass guitarist Marie Freiss. Their music has been compared to the Cure, Beabadoobee, and Just Mustard by NME magazine.",
-									"marks": []
-								}
-							]
-						}
-					],
-					"origin": "Galway, Ireland",
-					"founded": "2018",
-					"genre": "Alternative Rock",
-					"record_label": "Atlantic Records",
-					"listen_url": "https://open.spotify.com/artist/1yz8XixOiIJJ9IxjbnfYV6?si=OJR6nV0IQzihau3FOlOjdQ",
-					"website_url": "http://newdad.live/"
-				},
-				"taxonomies": {
-					"label": [
-						"atlantic-records"
-					]
-				}
-			},
-			{
-				"id": "journey",
-				"slug": "journey",
-				"status": "published",
-				"data": {
-					"title": "Journey",
-					"featured_image": {
-						"$media": {
-							"url": "https://bernardontheaux.com/api/media/file/journey.jpeg",
-							"filename": "journey.jpeg",
-							"alt": "Journeylogo"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"_key": "b0",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "b0s0",
-									"text": "Formed in San Francisco in 1973, Journey is a seminal American rock band known for defining the arena rock genre with hits like \"Don't Stop Believin',\" \"Open Arms,\" and \"Wheel in the Sky\". Initially formed by former members of Santana, the band has evolved through several phases to become one of the best-selling bands in the world, with over 75 million albums sold worldwide",
-									"marks": []
-								}
-							]
-						}
-					],
-					"origin": "San Francisco, USA",
-					"founded": "1973",
-					"genre": "Rock",
-					"listen_url": "https://open.spotify.com/artist/0rvjqX7ttXeg3mTy8Xscbt?si=K87m3vZ5TROIb4vq2KhnyQ"
-				},
-				"taxonomies": {
-					"label": []
-				}
-			}
-		],
-		"songs": [
-			{
-				"id": "separate-ways-worlds-apart",
-				"slug": "separate-ways-worlds-apart",
-				"status": "published",
-				"data": {
-					"title": "Separate Ways (Worlds Apart)",
-					"featured_image": {
-						"$media": {
-							"url": "https://bernardontheaux.com/api/media/file/journey.jpeg",
-							"filename": "journey.jpeg",
-							"alt": "Journeylogo"
-						}
-					},
-					"released": "1983-02-01T12:00:00.000Z",
-					"artist": "$ref:journey",
-					"spotify_url": "https://open.spotify.com/track/1pTw2cNrp9L3esxLAvWnN2?si=f0251115978b44b2",
-					"spotify_embed_url": "https://open.spotify.com/embed/track/1pTw2cNrp9L3esxLAvWnN2?utm_source=generator"
-				}
-			}
-		]
-	}
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "Other Sounds"
+  },
+  "settings": {
+    "title": "Other Sounds",
+    "tagline": "News, reviews and conversations with artists across every genre, from Ireland and beyond."
+  },
+  "collections": [
+    {
+      "slug": "posts",
+      "label": "Articles",
+      "labelSingular": "Article",
+      "urlPattern": "/posts/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "excerpt",
+          "label": "Excerpt",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "featured_image",
+          "label": "Featured image",
+          "type": "image"
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "short_title",
+          "label": "Short headline for cards and slides",
+          "type": "string"
+        },
+        {
+          "slug": "cover_art",
+          "label": "Review artwork",
+          "type": "image"
+        },
+        {
+          "slug": "rating",
+          "label": "Review score out of 10",
+          "type": "number",
+          "validation": {
+            "min": 0,
+            "max": 10
+          }
+        }
+      ]
+    },
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "urlPattern": "/pages/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        }
+      ]
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "category",
+      "label": "Categories",
+      "labelSingular": "Category",
+      "hierarchical": true,
+      "collections": [
+        "posts"
+      ],
+      "terms": [
+        {
+          "slug": "news",
+          "label": "News"
+        },
+        {
+          "slug": "features",
+          "label": "Features"
+        },
+        {
+          "slug": "interviews",
+          "label": "Interviews"
+        },
+        {
+          "slug": "live",
+          "label": "Live"
+        },
+        {
+          "slug": "reviews",
+          "label": "Reviews"
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Navigation",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Home",
+          "url": "/"
+        },
+        {
+          "type": "custom",
+          "label": "News",
+          "url": "/category/news"
+        },
+        {
+          "type": "custom",
+          "label": "Features",
+          "url": "/category/features"
+        },
+        {
+          "type": "custom",
+          "label": "Interviews",
+          "url": "/category/interviews"
+        },
+        {
+          "type": "custom",
+          "label": "Live",
+          "url": "/category/live"
+        },
+        {
+          "type": "custom",
+          "label": "Reviews",
+          "url": "/category/reviews"
+        },
+        {
+          "type": "custom",
+          "label": "Archive",
+          "url": "/posts"
+        }
+      ]
+    }
+  ]
 }

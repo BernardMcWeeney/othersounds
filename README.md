@@ -1,48 +1,59 @@
 # Other Sounds
 
-An independent music journal. Music beyond the mainstream.
+Independent music journalism across every genre. The site runs on [othersounds.ie](https://othersounds.ie/) with Astro, Tailwind CSS and EmDash. It uses a dedicated Cloudflare Worker, D1 database, R2 bucket, KV session namespace and editing rooms.
 
-## Run locally
+## Publish an article
 
-Use Node.js 22.23.4 or later.
+1. The first owner opens [setup](https://othersounds.ie/setup) with the private code. Select **Empty site**. The structure is already installed. Leave the site title as **Other Sounds**, register your account and save a passkey on a trusted device.
+2. Open [EmDash](https://othersounds.ie/_emdash/admin/) and choose **Articles → Add New**. Enter a headline, short excerpt and body. Upload a featured image with alt text. Put any photo credit in its caption.
+3. Choose a byline and category. Use **Live** for concert reports. The other starting categories are News, Features, Interviews and Reviews. Save the draft, preview it and publish when ready.
+4. Use **Pages** for standalone information such as About or Contact. Publish the page, then add its link to the primary navigation under **Menus**. New categories can also be added there.
+
+The homepage features up to three illustrated articles from the seven most recent entries. The lead story is omitted from the latest grid. Until the first illustrated article is published, a branded photograph and the editable site title and tagline introduce the publication. When no articles exist, three section links fill the grid. The four images in this state are theme files outside the CMS. The seed installs the schema and navigation. The production articles and media live in EmDash, outside Git.
+
+The archive is at `/posts`, category pages at `/category/{slug}` and the feed at `/rss.xml`. Search covers articles and pages. Saved articles are stored in the reader’s browser.
+
+## Album reviews
+
+Create an **Article**, select **Reviews** and enter the full title and copy. A short headline such as “NewDad — Altar” fits the cards and homepage slides. Use a landscape photo for **Featured image** and the square sleeve for **Review artwork**. Enter the **Review score out of 10** if the piece is rated. Label, release date, listening notes and standout tracks can be edited directly in the body. Stories without artwork or a score keep the usual article layout.
+
+The original URLs under `/posts/` are unchanged. `/reviews` redirects to the Reviews section. The archived playlist is in Features. The sample article “Dublin after dark” is under Live and can be edited or unpublished from Articles.
+
+## Local development
+
+Use Node.js 24 and npm. From the project root run
 
 ```sh
 npm ci
+npx emdash secrets generate --write .env
 npm run dev
 ```
 
-Open [the site](http://127.0.0.1:4321/) and [EmDash admin](http://127.0.0.1:4321/_emdash/admin). On a fresh database, finish the setup wizard and include the bundled content. For local development, the [EmDash development sign-in](http://127.0.0.1:4321/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin) can load the seed and open the admin in one step.
-
-## Edit the site
-
-Sign in to EmDash, return to the public page, and turn on **Edit mode** in the floating toolbar. Click a highlighted field to edit it, then publish when ready. The CMS also provides a full editor for each entry.
-
-- **Homepage** controls the tagline, featured review, and section headings. The feature uses the review’s cover art unless an editor supplies an override.
-- **On Rotation** controls the homepage listening picks. Each can link to a story or a listening URL. Position sets the display order.
-- **Stories** covers Reviews, Gigs, Deep Dives, Playlists, and Notes. Assign a section when publishing to include the story in its corresponding feed.
-- **Artists** and **Songs** contain the original artist profiles and track information. Assign the matching artist tag to stories to surface them on the artist’s profile.
-- **Menus** controls the masthead and footer links.
-
-The initial seed was migrated from the Bernard On The Aux editorial database. It includes five reviews, a playlist, five artist profiles, a song, two record labels, and the original About page. EmDash copies the original artwork into the Media Library during setup. The private **Migrated media** draft keeps the three original images that did not belong to a story or artist.
-
-## Deploy to Cloudflare Workers
-
-The Worker is `othersounds` in the Greenberry Cloudflare account. Wrangler provisions the named D1 database (`DB`) and R2 bucket (`MEDIA`) on first deploy. The Astro adapter configures Workers KV for sessions and the Images binding. The EmDash Worker entry point runs scheduled publishing and maintenance.
+Open the URL printed by Astro, then visit `/_emdash/admin/` on localhost. EmDash generates the local schema and types. For a fresh local simulator, the five categories can be loaded by applying `seed/seed.json` with the EmDash CLI while the server is stopped. Select the local content SQLite database under `.cloudflare/state/v3/d1`.
 
 ```sh
-npx wrangler whoami
+npx emdash seed seed/seed.json --validate
+npx emdash seed seed/seed.json --database /path/to/local-content.sqlite --on-conflict=skip
+npm test
 npm run typecheck
-npm run deploy
+npm run build
+npx cf deploy --prebuilt --dry-run
+npm run preview
 ```
 
-On a fresh deployment, open `/_emdash/admin` on the hostname you intend to use for editing. Complete setup, include the bundled content, and register your passkey. Passkeys are tied to the hostname. Follow [EmDash’s domain migration guide](https://docs.emdashcms.com/guides/change-domain/) if the editing hostname changes later.
+Use `npx astro dev stop` before previewing and `npx astro preview stop` when done. The production-style setup screen requires a private random `OTHERSOUNDS_SETUP_KEY` in the local environment. Keep local secrets outside Git.
 
-## Transactional email
+## Deployment
 
-EmDash uses its built-in Cloudflare Email Sending provider with the Worker’s `EMAIL` binding. The sender is `Other Sounds <cms@notify.bernardontheaux.com>`, and replies go to `hello@bernardontheaux.com`. Manage the sender subdomain in Cloudflare Email Sending and check the provider or send a test from **Settings → Email** in EmDash. [Cloudflare Email Sending setup](https://developers.cloudflare.com/email-service/get-started/send-emails/).
+The project uses the Cloudflare CLI and `cloudflare.config.ts` to target the **othersounds-v2** Worker. The production hostname is `othersounds.ie`.
 
-## Maintain and update
+For a manual update to the Worker, verify the Cloudflare account and target, then run `npm run deploy` with a signed-in Cloudflare CLI. Keep the two runtime secrets configured on the Worker.
 
-- `astro.config.mjs`, `src/worker.ts`, and `src/live.config.ts` use the standard EmDash Cloudflare integration, Worker entry point, and live content loader. Site-specific design lives in the Astro pages, layouts, components, and `src/styles/theme.css`.
-- `seed/seed.json` initializes a fresh site. After setup, use EmDash admin for editorial changes and its schema tools for [changes to deployed collections and fields](https://docs.emdashcms.com/deployment/schema-evolution/). Keep the seed in sync so fresh environments start with the current schema.
-- Start an upgrade with `npx upgrade-emdash@latest --dry-run`. Upgrade `emdash` and `@emdash-cms/cloudflare` together. Review the generated upgrade instructions and back up D1 before deploying an upgrade with migrations. [EmDash upgrade guide](https://docs.emdashcms.com/deployment/updating/).
+- `EMDASH_ENCRYPTION_KEY` protects private settings. Keep a secure backup before changing infrastructure.
+- `OTHERSOUNDS_SETUP_KEY` gates first registration through a short-lived, signed, HTTP-only cookie. Setup closes after the first administrator registers.
+
+The Worker asks search engines to skip its workers.dev hostname. Before moving a site with a registered account to a different hostname, arrange recovery or register a passkey for the destination using the [EmDash domain migration guide](https://docs.emdashcms.com/guides/change-domain/). Passkeys are tied to the hostname.
+
+## Credits
+
+The site uses the MIT-licensed EmDash template and locally served Anton and Inter fonts. The introductory photography is from Unsplash under the [Unsplash licence](https://unsplash.com/license). Source images are [stage](https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f), [reviews](https://images.unsplash.com/photo-1496293455970-f8581aae0e3b), [live](https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b) and [interviews](https://images.unsplash.com/photo-1516280440614-37939bbacd81).

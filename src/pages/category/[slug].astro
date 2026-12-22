@@ -1,9 +1,10 @@
 ---
 import { decodeSlug } from "emdash";
-import CategoryArchive from "../../components/CategoryArchive.astro";
-
-const slug = decodeSlug(Astro.params.slug);
-if (!slug) return Astro.rewrite("/404");
+import { categories } from "../../lib/articles";
+import Archive from "../../components/Archive.astro";
+const category = decodeSlug(Astro.params.slug);
+const terms = await categories();
+if (!category || !terms.some((t) => t.slug === category)) return Astro.rewrite("/404");
 ---
 
-<CategoryArchive slug={slug} basePath={`/category/${slug}`} />
+<Archive category={category} terms={terms} />

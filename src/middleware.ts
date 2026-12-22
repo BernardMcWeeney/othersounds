@@ -1,56 +1,20 @@
+import { cookieName, validSetupToken } from "./lib/setup";
 import { defineMiddleware } from "astro:middleware";
+import { env } from "cloudflare:workers";
 
-// These are Astro route patterns, not arbitrary URL prefixes. Include related
-// collections and navigation so a publish also refreshes lists and linked pages.
-const publicRoutes = new Set([
-  "/", "/[section]", "/archive",
-  "/artists", "/artists/[slug]", "/category/[slug]",
-  "/pages/[slug]", "/posts", "/posts/[slug]",
-  "/tag/[slug]",
-]);
-const contentTags = [
-  "artists", "homepage", "pages",
-  "posts", "rotation", "songs",
-  "emdash:settings", "emdash:menu:primary", "emdash:taxonomy:category",
-  "emdash:taxonomy:tag", "emdash:taxonomy:label", "emdash:widget-area:sidebar",
-  "emdash:widget-area:footer",
-];
-
+// The first person to finish the EmDash wizard becomes the owner. Gate both
+// the wizard and its mutation routes, even if a visitor bypasses the UI.
 export const onRequest = defineMiddleware(async (context, next) => {
-  const response = await next();
-  const { cache, url, request, locals } = context;
-  if (!cache?.enabled || response.status === 101) return response;
+  if (import.meta.env.DEV) return next();
 
-  // Leave EmDash's own media handling and its file-specific purge tags intact.
-  if (url.pathname === "/_image" || url.pathname.startsWith("/_emdash/api/media/file/")) return response;
-  const type = response.headers.get("Content-Type") ?? "";
-  const page = publicRoutes.has(context.routePattern) && type.startsWith("text/html");
-  const feed = /^\/(?:rss|sitemap(?:-[\w-]+)?)\.xml$/.test(url.pathname)
-    && /^(?:application\/(?:rss\+)?xml|text\/xml)/i.test(type);
-  // Decide after the layout has applied its hints. Any cache.set() can
-  // re-enable a response that was opted out earlier in the request.
-  if (
-    (!page && !feed) || request.method !== "GET" || response.status !== 200 ||
-    /^\/(?:_|api(?:\/|$)|(?:contact|search)(?:\/|$))/i.test(url.pathname) ||
-    url.search || locals.user || request.headers.has("Authorization") ||
-    request.headers.has("Cookie") || response.headers.has("Set-Cookie") ||
-    /private|no-store/i.test(response.headers.get("Cache-Control") ?? "")
-  ) {
-    cache.set(false);
-    // Also block heuristic caching when a response has no freshness headers.
-    // Redirects can have immutable headers, so copy those before setting policy.
-    const result = response.status >= 300 && response.status < 400
-      ? new Response(response.body, response)
-      : response;
-    result.headers.set("Cache-Control", "private, no-store");
-    result.headers.set("Cloudflare-CDN-Cache-Control", "no-store");
-    return result;
-  }
+  const api = "/_emdash/api/setup";
+  const setupApi = context.routePattern.startsWith(api) && context.routePattern !== api + "/status";
+  const wizard = context.url.pathname.startsWith("/_emdash/admin/setup");
+  if (!setupApi && !wizard) return next();
 
-  // EmDash purges these tags on live edits. Bound stale time if a purge fails.
-  cache.set({ maxAge: 300, tags: contentTags });
-  response.headers.set("Cache-Control", "no-cache");
-  // Workers Cache shares URL paths between hostnames by default.
-  response.headers.append("Vary", "Host, Cookie");
-  return response;
+  const key = env.OTHERSOUNDS_SETUP_KEY;
+  const token = context.cookies.get(cookieName)?.value;
+  if (key && token && validSetupToken(token, key)) return next();
+  if (setupApi) return new Response("Setup is locked", { status: 403 });
+  return context.redirect("/setup");
 });
