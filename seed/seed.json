@@ -6,7 +6,11 @@
   },
   "settings": {
     "title": "Other Sounds",
-    "tagline": "News, reviews and conversations with artists across every genre, from Ireland and beyond."
+    "tagline": "News, reviews and conversations with artists across every genre, from Ireland and beyond.",
+    "social": {
+      "instagram": "othersounds.ie",
+      "twitter": "othersoundsie"
+    }
   },
   "collections": [
     {
@@ -168,8 +172,18 @@
           "type": "custom",
           "label": "Archive",
           "url": "/posts"
+        },
+        {
+          "type": "custom",
+          "label": "About",
+          "url": "/about"
         }
       ]
+    },
+    {
+      "name": "featured",
+      "label": "Homepage features",
+      "items": []
     }
   ]
 }

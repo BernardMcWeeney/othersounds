@@ -1,5 +1,8 @@
 import {
+  decodeSlug,
   getEmDashCollection,
+  getEmDashEntry,
+  getMenu,
   getTaxonomyTerms,
   type TaxonomyTerm,
   type ContentEntry,
@@ -7,6 +10,7 @@ import {
 } from "emdash";
 
 import seed from "../../seed/seed.json";
+import { homepageSections } from "./homepage";
 
 export type Section = Pick<TaxonomyTerm, "slug" | "label" | "description">;
 export type Article = ContentEntry<InferCollectionData<"posts">>;
@@ -29,6 +33,39 @@ export async function articles(limit: number, category?: string, cursor?: string
   });
   if (result.error) throw result.error;
   return result;
+}
+
+export function imageUrl(image: Article["data"]["featured_image"]) {
+  const key = image?.meta?.storageKey;
+  return (
+    image?.src || (key ? `/_emdash/api/media/file/${encodeURIComponent(String(key))}` : undefined)
+  );
+}
+
+export async function homepage() {
+  const [{ entries }, reviews, menu] = await Promise.all([
+    articles(13),
+    articles(7, "reviews"),
+    getMenu("featured"),
+  ]);
+  const slugs = (menu?.items ?? []).flatMap(({ url }) => {
+    const slug = decodeSlug(url.match(/^\/posts\/([^/?#]+)\/?$/)?.[1]);
+    return slug ? [slug] : [];
+  });
+  const picks = await Promise.all(
+    [...new Set(slugs)].slice(0, 3).map(async (slug) => {
+      const recent = entries.find((post) => post.id === slug);
+      if (recent) return recent;
+      const { entry, error } = await getEmDashEntry("posts", slug);
+      if (error) throw error;
+      return entry;
+    }),
+  );
+  return homepageSections(
+    entries,
+    picks.filter((post) => post !== null),
+    reviews.entries,
+  );
 }
 
 export async function categories(): Promise<Section[]> {

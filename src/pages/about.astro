@@ -1,0 +1,107 @@
+---
+import { getEmDashEntry, getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import Icon from "../components/Icon.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import Site from "../layouts/Site.astro";
+
+const { entry, error } = await getEmDashEntry("pages", "about");
+if (error) throw error;
+const seo = entry && getSeoMeta(entry, {
+  siteTitle: "Other Sounds",
+  siteUrl: Astro.url.origin,
+  path: "/about",
+});
+const intro = "Other Sounds is an independent music publication from Ireland. We review records, cover gigs and talk to artists here and around the world.";
+---
+
+<Site
+  title={entry?.data.title || "About"}
+  description={seo?.description || intro}
+  canonical={seo?.canonical || new URL("/about", Astro.url).href}
+  image={seo?.ogImage || "/sections/live.webp"}
+  robots={seo?.robots}
+  content={entry ? { collection: "pages", id: entry.data.id, slug: "about" } : undefined}
+>
+  <article class="frame about">
+    <div>
+      <h1 class="display print">
+        <span {...entry?.edit.title}>{entry?.data.title || "About"}</span>
+        {(!entry || entry.data.title === "About") && <span class="block">Other Sounds</span>}
+      </h1>
+      <div class="prose" {...entry?.edit.content}>
+        {entry ? (
+          <PortableText value={entry.data.content} />
+        ) : (
+          <>
+            <p>{intro}</p>
+            <p>
+              Sometimes the best set of the night is the one you hear while the room is still
+              filling up. Sometimes the record you can’t stop playing came out thirty years ago.
+              We write about both.
+            </p>
+          </>
+        )}
+      </div>
+      <a class="action mt-8" href="/posts">Browse the archive <Icon name="right" /></a>
+    </div>
+    <div>
+      <img src="/sections/live.webp" alt="Hands raised in the crowd under amber stage lights" width="940" height="627" />
+      <aside class="mt-7" aria-label="Follow Other Sounds">
+        <h2 class="small-label mb-2">Follow Other Sounds</h2>
+        <SocialLinks />
+        <a href="/rss.xml" class="inline-flex items-center gap-2 min-h-11 text-sm font-semibold text-link">
+          <Icon name="rss" size={19} /> Subscribe via RSS
+        </a>
+      </aside>
+    </div>
+  </article>
+</Site>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(2.5rem, 6vw, 7rem);
+    padding-block: clamp(3rem, 6vw, 7rem);
+  }
+  h1 {
+    font-size: clamp(3rem, 6.7vw, 6.75rem);
+    text-wrap: balance;
+  }
+  h1::after {
+    content: "";
+    display: block;
+    width: 65%;
+    height: 20px;
+    margin: 0.6rem 0 1.6rem;
+    background: url("/stroke.svg") left center / 100% 100% no-repeat;
+    transform: rotate(-1.3deg);
+  }
+  .prose {
+    margin-inline: 0;
+  }
+  .prose :global(p:first-child) {
+    font-size: 1.18em;
+    font-weight: 550;
+    line-height: 1.55;
+    color: var(--color-paper);
+  }
+  img {
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 1.25;
+    border-radius: 3px;
+  }
+  @media (max-width: 800px) {
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    h1 {
+      font-size: clamp(3.2rem, 14vw, 5rem);
+    }
+    img {
+      aspect-ratio: 1.7;
+    }
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+import { getSiteSettings } from "emdash";
+import seed from "../../seed/seed.json";
+import { socialProfiles } from "../lib/social";
+import Icon from "./Icon.astro";
+
+const settings = await getSiteSettings();
+const profiles = socialProfiles(settings?.social ?? seed.settings.social);
+---
+
+{profiles.length > 0 && (
+  <nav aria-label="Social profiles" class="flex flex-wrap gap-x-6 text-sm font-semibold">
+    {profiles.map(({ icon, label, handle, url }) => (
+      <a
+        class="text-link inline-flex items-center gap-2 min-h-11 break-all"
+        href={url}
+        rel="me noopener noreferrer"
+        target="_blank"
+        aria-label={`Other Sounds on ${label} (@${handle}), opens in a new tab`}
+      >
+        <Icon name={icon} size={20} />
+        @{handle}
+        <Icon name="open" size={14} />
+      </a>
+    ))}
+  </nav>
+)}

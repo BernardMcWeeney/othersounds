@@ -57,7 +57,9 @@ if (q) {
               <li class="border-t border-white/20">
                 <a
                   class="text-link flex items-center justify-between gap-5 py-5 text-lg sm:text-2xl font-bold"
-                  href={collections[item.collection][1] + (item.slug || item.id)}
+                  href={item.collection === "pages" && item.slug === "about"
+                    ? "/about"
+                    : collections[item.collection][1] + (item.slug || item.id)}
                 >
                   <span>
                     <span class="small-label text-muted block mb-1">

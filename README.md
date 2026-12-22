@@ -7,9 +7,17 @@ Independent music journalism across every genre. The site runs on [othersounds.i
 1. The first owner opens [setup](https://othersounds.ie/setup) with the private code. Select **Empty site**. The structure is already installed. Leave the site title as **Other Sounds**, register your account and save a passkey on a trusted device.
 2. Open [EmDash](https://othersounds.ie/_emdash/admin/) and choose **Articles → Add New**. Enter a headline, short excerpt and body. Upload a featured image with alt text. Put any photo credit in its caption.
 3. Choose a byline and category. Use **Live** for concert reports. The other starting categories are News, Features, Interviews and Reviews. Save the draft, preview it and publish when ready.
-4. Use **Pages** for standalone information such as About or Contact. Publish the page, then add its link to the primary navigation under **Menus**. New categories can also be added there.
+4. Use **Pages** for standalone information. Publish the page, then add its link to the primary navigation under **Menus**. New categories can also be added there.
 
-The homepage features up to three illustrated articles from the seven most recent entries. The lead story is omitted from the latest grid. Until the first illustrated article is published, a branded photograph and the editable site title and tagline introduce the publication. When no articles exist, three section links fill the grid. The four images in this state are theme files outside the CMS. The seed installs the schema and navigation. The production articles and media live in EmDash, outside Git.
+## Edit the homepage and publication details
+
+- In [Menus](https://othersounds.ie/_emdash/admin/menus), open **Homepage features** (menu name `featured`). Add up to three published **Articles** with featured images as top-level items. Drag to reorder the slides. Remove a menu item to let a recent illustrated article take its place. The first story supplies the homepage image for social sharing.
+- With two or more slides, the homepage advances every seven seconds. Readers can use the thumbnails, arrows, pause button or swipe. Autoplay pauses when the story is hovered, focused, offscreen or in a background tab. It starts paused when the reader prefers reduced motion.
+- **Record reviews** shows up to four other articles in Reviews with **Review artwork**. When fewer than two are available, recent reviews stay in **Latest articles**. Stories in the slider and review row are omitted from Latest. Before articles are published, the homepage uses the site title, tagline and three section links.
+- Edit [Pages](https://othersounds.ie/_emdash/admin/content/pages) → **About** and keep the slug `about`. The public address is [othersounds.ie/about](https://othersounds.ie/about). The theme supplies introductory copy when no About page is published. The old-style address `/pages/about` redirects to `/about`.
+- In [Settings → Social Links](https://othersounds.ie/_emdash/admin/settings/social), set **Instagram** and **Twitter** (X). Use usernames with or without `@`, or paste profile URLs. Save an empty field to hide that link on the About page and in the footer.
+
+The seed installs the schema, default settings and menus. Production articles, pages, menu choices and media live in EmDash, outside Git. Only apply the whole seed to a fresh site as it replaces menu items even in skip mode.
 
 The archive is at `/posts`, category pages at `/category/{slug}` and the feed at `/rss.xml`. Search covers articles and pages. Saved articles are stored in the reader’s browser.
 

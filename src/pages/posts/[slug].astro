@@ -4,7 +4,7 @@ import { Image, PortableText } from "emdash/ui";
 import Site from "../../layouts/Site.astro";
 import Bookmark from "../../components/Bookmark.astro";
 import ArticleGrid from "../../components/ArticleGrid.astro";
-import { articles, published } from "../../lib/articles";
+import { articles, imageUrl, published } from "../../lib/articles";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -16,23 +16,19 @@ const [settings, recent] = await Promise.all([getSiteSettings(), articles(4)]);
 const others = recent.entries.filter((article) => article.id !== post.id).slice(0, 3);
 const { title, featured_image: image, content, excerpt, publishedAt, bylines, terms } = post.data;
 const { rating, cover_art: artwork, short_title: headline } = post.data;
-const imageUrl =
-  image?.src ||
-  (image?.meta?.storageKey
-    ? `/_emdash/api/media/file/${encodeURIComponent(String(image.meta.storageKey))}`
-    : undefined);
+const photo = imageUrl(image);
 const seo = getSeoMeta(post, {
   siteTitle: settings?.title || "Other Sounds",
   siteUrl: Astro.url.origin,
   path: Astro.url.pathname,
-  defaultOgImage: imageUrl,
+  defaultOgImage: photo,
 });
 ---
 
 <Site
   title={title}
   description={seo.description || excerpt}
-  image={seo.ogImage || imageUrl}
+  image={seo.ogImage || photo}
   canonical={seo.canonical}
   date={publishedAt}
   robots={seo.robots}
