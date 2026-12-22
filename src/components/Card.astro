@@ -4,20 +4,18 @@ import { type Article, published } from "../lib/articles";
 import Bookmark from "./Bookmark.astro";
 interface Props {
   post: Article;
+  image?: Article["data"]["featured_image"];
 }
-const { post } = Astro.props;
-const { title, short_title, publishedAt, featured_image, terms, rating } = post.data;
+const { post, image } = Astro.props;
+const { title, short_title, publishedAt, terms, rating } = post.data;
 const category = terms?.category?.[0];
 ---
 
 <article class="card">
   <div class="visual">
     <a href={"/posts/" + post.id} tabindex="-1" aria-hidden="true">
-      {featured_image ? (
-        <Image
-          image={featured_image}
-          sizes="(max-width:640px) 90vw, (max-width:965px) 44vw, 29vw"
-        />
+      {image ? (
+        <Image image={image} sizes="(max-width:640px) 90vw, (max-width:965px) 44vw, 29vw" />
       ) : (
         <img src="/othersounds.svg" class="fallback" alt="" />
       )}

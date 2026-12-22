@@ -28,7 +28,10 @@ test("review scores and artwork are optional for ordinary articles", () => {
   assert.equal(rating.type, "number");
   assert.deepEqual(rating.validation, { min: 0, max: 10 });
   assert.equal(fields.find((field) => field.slug === "cover_art").type, "image");
-  assert.deepEqual(fields.filter((field) => field.required).map((field) => field.slug), ["title"]);
+  assert.deepEqual(
+    fields.filter((field) => field.required).map((field) => field.slug),
+    ["title"],
+  );
 });
 
 test("each navigation link is backed by a page or a configured category", () => {

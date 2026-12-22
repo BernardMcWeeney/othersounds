@@ -1,7 +1,7 @@
 ---
 import { articles, type Section } from "../lib/articles";
 import Site from "../layouts/Site.astro";
-import Card from "./Card.astro";
+import ArticleGrid from "./ArticleGrid.astro";
 import Icon from "./Icon.astro";
 interface Props {
   category?: string;
@@ -34,11 +34,7 @@ const title = term?.label ?? "Archive";
         </a>
       ))}
     </nav>
-    <div class="article-grid">
-      {entries.map((post) => (
-        <Card post={post} />
-      ))}
-    </div>
+    <ArticleGrid articles={entries} />
     {!entries.length && <p class="text-muted">No articles here yet.</p>}
     {(cursor || nextCursor) && (
       <nav class="mt-12 flex items-center gap-8" aria-label="More articles">

@@ -56,8 +56,16 @@ const { slides, name, tagline, hasSections } = Astro.props;
         </div>
         <div class="frame relative">
           <div class="intro">
-            <div class="eyebrow small-label">{data.rating != null ? "Review" : "Featured story"}</div>
-            <h1 class:list={["display", "print", { long: (data.short_title || data.title).length > 33 }]}>
+            <div class="eyebrow small-label">
+              {data.rating != null ? "Review" : "Featured story"}
+            </div>
+            <h1
+              class:list={[
+                "display",
+                "print",
+                { long: (data.short_title || data.title).length > 33 },
+              ]}
+            >
               <a href={"/posts/" + id}>{data.short_title || data.title}</a>
             </h1>
             {(data.excerpt || data.rating != null) && (

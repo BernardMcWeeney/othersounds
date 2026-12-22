@@ -3,7 +3,7 @@ import { decodeSlug, getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash"
 import { Image, PortableText } from "emdash/ui";
 import Site from "../../layouts/Site.astro";
 import Bookmark from "../../components/Bookmark.astro";
-import Card from "../../components/Card.astro";
+import ArticleGrid from "../../components/ArticleGrid.astro";
 import { articles, published } from "../../lib/articles";
 
 const slug = decodeSlug(Astro.params.slug);
@@ -16,9 +16,11 @@ const [settings, recent] = await Promise.all([getSiteSettings(), articles(4)]);
 const others = recent.entries.filter((article) => article.id !== post.id).slice(0, 3);
 const { title, featured_image: image, content, excerpt, publishedAt, bylines, terms } = post.data;
 const { rating, cover_art: artwork, short_title: headline } = post.data;
-const imageUrl = image?.src || (image?.meta?.storageKey
-  ? `/_emdash/api/media/file/${encodeURIComponent(String(image.meta.storageKey))}`
-  : undefined);
+const imageUrl =
+  image?.src ||
+  (image?.meta?.storageKey
+    ? `/_emdash/api/media/file/${encodeURIComponent(String(image.meta.storageKey))}`
+    : undefined);
 const seo = getSeoMeta(post, {
   siteTitle: settings?.title || "Other Sounds",
   siteUrl: Astro.url.origin,
@@ -84,14 +86,18 @@ const seo = getSeoMeta(post, {
         )}
         <div class="min-w-0">
           {headline && (
-            <h2 class="text-lg sm:text-3xl font-bold tracking-tight text-pretty leading-tight mb-4" {...post.edit.short_title}>
+            <h2
+              class="text-lg sm:text-3xl font-bold tracking-tight text-pretty leading-tight mb-4"
+              {...post.edit.short_title}
+            >
               {headline}
             </h2>
           )}
           {rating != null && (
             <div {...post.edit.rating}>
               <span class="sr-only">Score </span>
-              <span class="font-display print text-5xl sm:text-7xl text-accent">{rating}</span><span class="font-display text-xl sm:text-3xl text-muted"> / 10</span>
+              <span class="font-display print text-5xl sm:text-7xl text-accent">{rating}</span>
+              <span class="font-display text-xl sm:text-3xl text-muted"> / 10</span>
             </div>
           )}
         </div>
@@ -116,11 +122,7 @@ const seo = getSeoMeta(post, {
   {others.length > 0 && (
     <section class="frame listing border-t border-white/15">
       <h2 class="section-title print mb-7">More articles</h2>
-      <div class="article-grid">
-        {others.map((item) => (
-          <Card post={item} />
-        ))}
-      </div>
+      <ArticleGrid articles={others} />
     </section>
   )}
 </Site>

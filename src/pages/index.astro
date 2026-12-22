@@ -1,7 +1,7 @@
 ---
 import { getSiteSettings } from "emdash";
 import Site from "../layouts/Site.astro";
-import Card from "../components/Card.astro";
+import ArticleGrid from "../components/ArticleGrid.astro";
 import Featured from "../components/Featured.astro";
 import Icon from "../components/Icon.astro";
 import { articles, categories } from "../lib/articles";
@@ -36,31 +36,31 @@ const cards = ["reviews", "live", "interviews"].flatMap((slug) =>
           </span>
         </a>
       </div>
-      <div class="article-grid">
-        {latest.map((post) => (
-          <Card post={post} />
-        ))}
-        {cards.map(({ slug, label }) => (
-          <a class="section-card group text-link" href={"/category/" + slug}>
-            <div class="overflow-hidden aspect-[1.65] rounded-[3px]">
-              <img
-                src={"/sections/" + slug + ".webp"}
-                alt=""
-                width="940"
-                height="570"
-                loading="lazy"
-                class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-            <span class="flex justify-between items-center mt-4 text-xl lg:text-2xl font-bold tracking-tight">
-              {label}
-              <span class="text-accent">
-                <Icon name="right" size={22} />
+      {latest.length > 0 && <ArticleGrid articles={latest} />}
+      {cards.length > 0 && (
+        <div class="article-grid">
+          {cards.map(({ slug, label }) => (
+            <a class="section-card group text-link" href={"/category/" + slug}>
+              <div class="overflow-hidden aspect-[1.65] rounded-[3px]">
+                <img
+                  src={"/sections/" + slug + ".webp"}
+                  alt=""
+                  width="940"
+                  height="570"
+                  loading="lazy"
+                  class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <span class="flex justify-between items-center mt-4 text-xl lg:text-2xl font-bold tracking-tight">
+                {label}
+                <span class="text-accent">
+                  <Icon name="right" size={22} />
+                </span>
               </span>
-            </span>
-          </a>
-        ))}
-      </div>
+            </a>
+          ))}
+        </div>
+      )}
     </section>
   )}
 </Site>

@@ -1,0 +1,23 @@
+---
+import type { Article } from "../lib/articles";
+import Card from "./Card.astro";
+
+interface Props {
+  articles: Article[];
+}
+
+// Two reviews of the same artist often share a press photo.
+const seen = new Set<string>();
+const cards = Astro.props.articles.map((post) => {
+  const { featured_image: photo, cover_art: sleeve } = post.data;
+  const image = photo && !seen.has(photo.id) ? photo : sleeve || photo;
+  if (image) seen.add(image.id);
+  return { post, image };
+});
+---
+
+<div class="article-grid">
+  {cards.map(({ post, image }) => (
+    <Card post={post} image={image} />
+  ))}
+</div>
